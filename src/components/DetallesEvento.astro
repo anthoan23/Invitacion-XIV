@@ -1,0 +1,42 @@
+---
+import { EVENTO } from '../data/evento';
+
+const eventos = [
+  { icono: 'fa-church', label: 'CEREMONIA', ...EVENTO.ceremonia },
+  { icono: 'fa-champagne-glasses', label: 'RECEPCIÓN', ...EVENTO.recepcion }
+];
+---
+
+<section id="detalles" class="px-6 py-16">
+  <div class="reveal text-center">
+    <h2 class="font-serif text-3xl tracking-[0.2em] text-crema">DETALLES DEL EVENTO</h2>
+    <div class="mx-auto mt-6 flex max-w-xs items-center justify-center gap-3" aria-hidden="true">
+      <span class="h-px flex-1 bg-gold-500/60"></span>
+      <span class="block h-2 w-2 rotate-45 bg-gold-500"></span>
+      <span class="h-px flex-1 bg-gold-500/60"></span>
+    </div>
+  </div>
+
+  <div class="mx-auto mt-10 flex max-w-md flex-col gap-6">
+    {
+      eventos.map((e, i) => (
+        <article class="card-green reveal px-6 py-8 text-center" style={`transition-delay: ${i * 120}ms`}>
+          <p class="text-xs font-semibold tracking-[0.3em] text-manzana-300">
+            <i class={`fa-solid ${e.icono} me-2`} aria-hidden="true" />
+            {e.label}
+          </p>
+          <h3 class="mt-3 font-serif text-2xl text-crema">{e.nombre}</h3>
+          <p class="mt-1 font-serif text-sm italic text-gold-300">{e.hora}</p>
+          <a
+            href={e.maps}
+            target="_blank"
+            rel="noopener"
+            class="mt-6 inline-flex items-center gap-2 rounded-full border border-gold-500 px-6 py-2.5 text-xs font-semibold tracking-[0.2em] text-gold-300 transition hover:bg-gold-500 hover:text-bosque-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-300"
+          >
+            <i class="fa-solid fa-location-dot" aria-hidden="true" /> CÓMO LLEGAR
+          </a>
+        </article>
+      ))
+    }
+  </div>
+</section>

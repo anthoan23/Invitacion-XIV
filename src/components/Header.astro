@@ -1,0 +1,134 @@
+---
+import { EVENTO } from '../data/evento';
+
+const links = [
+  { href: '#inicio', text: 'INICIO' },
+  { href: '#cuenta', text: 'CUENTA REGRESIVA' },
+  { href: '#detalles', text: 'DETALLES' },
+  { href: '#dresscode', text: 'DRESS CODE' },
+  { href: '#galeria', text: 'GALERÍA' },
+  { href: '#rsvp', text: 'CONFIRMAR ASISTENCIA' }
+];
+---
+
+<header class="fixed inset-x-0 top-0 z-50 border-b border-gold-500/25 bg-bosque-950/85 backdrop-blur-md">
+  <div class="mx-auto flex h-14 max-w-md items-center justify-between px-4">
+    <button
+      id="btn-menu"
+      type="button"
+      class="flex h-10 w-10 items-center justify-center rounded-full text-gold-400 transition hover:bg-gold-500/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-300"
+      aria-expanded="false"
+      aria-controls="menu-overlay"
+      aria-label="Abrir menú de navegación"
+    >
+      <i class="fa-solid fa-bars" aria-hidden="true"></i>
+    </button>
+    <a href="#inicio" class="font-script text-2xl leading-none gold-text">{EVENTO.nombre}</a>
+    <button
+      id="btn-music"
+      type="button"
+      class="flex h-10 w-10 items-center justify-center rounded-full text-gold-400 transition hover:bg-gold-500/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-300"
+      aria-pressed="false"
+      aria-label="Reproducir o pausar la música"
+    >
+      <i class="fa-solid fa-music" aria-hidden="true"></i>
+    </button>
+  </div>
+</header>
+
+<!-- Menú overlay -->
+<div
+  id="menu-overlay"
+  class="fixed inset-0 z-[90] hidden flex-col bg-bosque-950/97 backdrop-blur-sm"
+  role="dialog"
+  aria-modal="true"
+  aria-label="Menú de navegación"
+>
+  <div class="pointer-events-none absolute inset-x-5 inset-y-5 border border-gold-500/40" aria-hidden="true"></div>
+  <div class="relative flex h-full flex-col items-center justify-center gap-5 px-8 text-center">
+    {
+      links.map((l, i) => (
+        <>
+          {i > 0 && <span class="block h-2 w-2 rotate-45 bg-gold-500/70" aria-hidden="true" />}
+          <a href={l.href} class="menu-link font-serif text-lg tracking-[0.3em] text-crema-suave transition hover:text-gold-300 focus:outline-none focus-visible:text-gold-300">
+            {l.text}
+          </a>
+        </>
+      ))
+    }
+    <div class="mt-8 flex flex-col items-center gap-4">
+      <span class="h-px w-20 bg-gold-500/70" aria-hidden="true"></span>
+      <a
+        href="#rsvp"
+        class="inline-flex items-center gap-2 rounded-full border border-gold-500 px-6 py-3 text-xs font-semibold tracking-[0.2em] text-gold-300 transition hover:bg-gold-500/10"
+      >
+        <i class="fa-brands fa-whatsapp" aria-hidden="true"></i> WHATSAPP
+      </a>
+      <p class="text-[10px] tracking-widest text-crema/50">© 2027 · XV {EVENTO.nombre}</p>
+    </div>
+  </div>
+</div>
+
+<script>
+  const btnMenu = document.getElementById('btn-menu');
+  const overlay = document.getElementById('menu-overlay');
+  const musicBtn = document.getElementById('btn-music');
+  const music = document.getElementById('xv-music') as HTMLAudioElement | null;
+
+  function setOpen(open: boolean) {
+    if (!overlay || !btnMenu) return;
+    overlay.classList.toggle('hidden', !open);
+    overlay.classList.toggle('flex', open);
+    btnMenu.setAttribute('aria-expanded', String(open));
+    if (!open) btnMenu.focus();
+  }
+
+  btnMenu?.addEventListener('click', () => setOpen(overlay?.classList.contains('hidden') ?? false));
+  overlay?.addEventListener('click', (e) => {
+    if (e.target === overlay) setOpen(false);
+  });
+  overlay?.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setOpen(false)));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') setOpen(false);
+  });
+
+  // Enlace activo por sección
+  const sections = ['inicio', 'cuenta', 'detalles', 'dresscode', 'galeria', 'rsvp']
+    .map((id) => document.getElementById(id))
+    .filter((el): el is HTMLElement => !!el);
+  const io = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        overlay?.querySelectorAll('a.menu-link').forEach((a) => {
+          const active = a.getAttribute('href') === `#${entry.target.id}`;
+          a.classList.toggle('text-gold-300', active);
+        });
+      });
+    },
+    { rootMargin: '-40% 0px -55% 0px' }
+  );
+  sections.forEach((s) => io.observe(s));
+
+  // Música
+  let playing = false;
+  musicBtn?.addEventListener('click', () => {
+    if (!music) return;
+    const icon = musicBtn.querySelector('i');
+    if (playing) {
+      music.pause();
+      playing = false;
+      icon?.classList.replace('fa-pause', 'fa-music');
+    } else {
+      music.play().catch(() => {/* placeholder: falta /public/audio/xv-fondo.mp3 */});
+      playing = true;
+      icon?.classList.replace('fa-music', 'fa-pause');
+    }
+    musicBtn.setAttribute('aria-pressed', String(playing));
+  });
+  window.addEventListener('xv:opened', () => {
+    playing = true;
+    musicBtn?.querySelector('i')?.classList.replace('fa-music', 'fa-pause');
+    musicBtn?.setAttribute('aria-pressed', 'true');
+  });
+</script>

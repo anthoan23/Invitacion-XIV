@@ -1,0 +1,192 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-serif: "Playfair Display", Georgia, "Times New Roman", serif;
+  --font-script: "Great Vibes", "Segoe Script", cursive;
+
+  /* Verde profundo (fondo dramático) */
+  --color-bosque-950: #071b10;
+  --color-bosque-900: #0b2818;
+  --color-bosque-800: #123a26;
+  --color-bosque-700: #1a4a30;
+
+  /* Verde manzana (acentos y dress code) */
+  --color-manzana-300: #bef264;
+  --color-manzana-400: #a3e635;
+  --color-manzana-500: #84cc16;
+  --color-manzana-600: #65a30d;
+
+  /* Dorados */
+  --color-gold-200: #f7e7b4;
+  --color-gold-300: #f1d07b;
+  --color-gold-400: #e5c158;
+  --color-gold-500: #d4af37;
+  --color-gold-600: #c9a227;
+
+  /* Blancos / crema */
+  --color-crema: #fdfdf9;
+  --color-crema-suave: #f5f2e8;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+html.intro-lock,
+html.intro-lock body {
+  overflow: hidden;
+}
+
+body {
+  background:
+    radial-gradient(1200px 600px at 50% -10%, rgba(26, 74, 48, 0.55), transparent 60%),
+    radial-gradient(900px 500px at 110% 110%, rgba(18, 58, 38, 0.6), transparent 60%),
+    #0b2818;
+  color: var(--color-crema-suave);
+}
+
+/* ===== Texto dorado con shimmer ===== */
+.gold-text {
+  background: linear-gradient(100deg, #c9a227 0%, #f1d07b 35%, #d4af37 55%, #f1d07b 75%, #c9a227 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shimmer 6s linear infinite;
+}
+
+@keyframes shimmer {
+  to { background-position: 200% center; }
+}
+
+/* ===== Superficies ===== */
+.card-green {
+  background: linear-gradient(160deg, rgba(18, 58, 38, 0.85), rgba(11, 40, 24, 0.9));
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  border-radius: 1rem;
+  box-shadow: 0 12px 30px -18px rgba(0, 0, 0, 0.6);
+}
+
+.gold-frame {
+  border: 1px solid rgba(212, 175, 55, 0.55);
+  box-shadow: 0 0 0 4px rgba(212, 175, 55, 0.08), 0 18px 40px -20px rgba(0, 0, 0, 0.65);
+}
+
+/* ===== Reveal on scroll ===== */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.in {
+  opacity: 1;
+  transform: none;
+}
+
+/* ===== Hero: partículas doradas ===== */
+.sparkle {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  background: linear-gradient(135deg, #f1d07b, #d4af37);
+  transform: rotate(45deg);
+  border-radius: 2px;
+  opacity: 0.7;
+  animation: sparkleFloat 5s ease-in-out infinite;
+}
+
+@keyframes sparkleFloat {
+  0%, 100% { transform: rotate(45deg) translateY(0); opacity: 0.35; }
+  50% { transform: rotate(45deg) translateY(-12px); opacity: 0.9; }
+}
+
+/* ===== Hero: retrato con parallax ===== */
+#hero-photo {
+  will-change: transform;
+}
+
+/* ===== Indicador de scroll ===== */
+.scroll-chev {
+  animation: chevBounce 1.8s ease-in-out infinite;
+}
+@keyframes chevBounce {
+  0%, 100% { transform: translateY(0); opacity: 0.65; }
+  50% { transform: translateY(8px); opacity: 1; }
+}
+
+/* ===== Countdown: flip de números ===== */
+.flip-num {
+  display: inline-block;
+  animation: flipNum 0.5s ease;
+}
+@keyframes flipNum {
+  0% { transform: rotateX(90deg); opacity: 0.2; }
+  100% { transform: rotateX(0); opacity: 1; }
+}
+
+/* ===== FAB WhatsApp: pulso dorado ===== */
+.fab-pulse {
+  animation: fabPulse 2.4s ease-out infinite;
+}
+@keyframes fabPulse {
+  0% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.45); }
+  70% { box-shadow: 0 0 0 16px rgba(212, 175, 55, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0); }
+}
+
+/* ===== Intro: sobre que se abre ===== */
+#intro .intro-flap {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(170deg, #123a26 0%, #0b2818 55%, #071b10 100%);
+  transform-origin: top center;
+  transition: transform 0.9s cubic-bezier(0.7, 0, 0.3, 1), opacity 0.9s ease;
+  z-index: 2;
+}
+#intro.opening .intro-flap {
+  transform: rotateX(180deg);
+  opacity: 0;
+}
+#intro.opening .intro-content {
+  opacity: 0;
+  transform: scale(0.96);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+#intro.leaving {
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+
+/* ===== Galería: marquee ===== */
+.marquee-track {
+  display: flex;
+  gap: 0.75rem;
+  width: max-content;
+  animation: marquee 32s linear infinite;
+}
+.marquee-track.rev {
+  animation-direction: reverse;
+  opacity: 0.85;
+}
+.marquee-hover:hover .marquee-track {
+  animation-play-state: paused;
+}
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.marquee-mask {
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+
+/* ===== Accesibilidad: reduced motion ===== */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .gold-text { animation: none; }
+  .sparkle, .scroll-chev, .fab-pulse { animation: none; }
+  .marquee-track { animation: none; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+  #intro .intro-flap { transition: opacity 0.3s ease; }
+}

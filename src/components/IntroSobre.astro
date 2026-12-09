@@ -1,0 +1,70 @@
+---
+import { EVENTO } from '../data/evento';
+---
+
+<div
+  id="intro"
+  class="fixed inset-0 z-[100] flex items-center justify-center overflow-hidden bg-bosque-950"
+  role="dialog"
+  aria-modal="true"
+  aria-label="Abrir invitación"
+>
+  <div class="intro-flap" aria-hidden="true"></div>
+  <div class="intro-content relative z-10 flex flex-col items-center px-8 text-center">
+    <!-- Marco dorado -->
+    <div class="pointer-events-none absolute inset-x-5 inset-y-5 border border-gold-500/50" aria-hidden="true">
+      <span class="absolute left-3 top-3 block h-2 w-2 rotate-45 bg-gold-500"></span>
+      <span class="absolute right-3 top-3 block h-2 w-2 rotate-45 bg-gold-500"></span>
+      <span class="absolute bottom-3 left-3 block h-2 w-2 rotate-45 bg-gold-500"></span>
+      <span class="absolute bottom-3 right-3 block h-2 w-2 rotate-45 bg-gold-500"></span>
+    </div>
+
+    <!-- Monograma -->
+    <span class="sparkle" style="top: 16%; left: 22%; animation-delay: 0s" aria-hidden="true"></span>
+    <span class="sparkle" style="top: 22%; right: 24%; animation-delay: 1.2s" aria-hidden="true"></span>
+    <span class="sparkle" style="bottom: 34%; left: 18%; animation-delay: 2.1s" aria-hidden="true"></span>
+    <span class="sparkle" style="bottom: 30%; right: 20%; animation-delay: 0.6s" aria-hidden="true"></span>
+
+    <p class="font-script text-7xl leading-none gold-text" aria-hidden="true">{EVENTO.iniciales}</p>
+    <p class="mt-6 text-xs font-medium tracking-[0.35em] text-crema/80">ESTÁS INVITADO A</p>
+    <p class="mt-2 font-script text-5xl gold-text">{EVENTO.titulo}</p>
+    <div class="mt-6 flex items-center gap-3" aria-hidden="true">
+      <span class="h-px w-16 bg-gold-500/80"></span>
+      <span class="block h-2 w-2 rotate-45 bg-gold-500"></span>
+      <span class="h-px w-16 bg-gold-500/80"></span>
+    </div>
+
+    <button
+      id="btn-abrir"
+      type="button"
+      class="mt-10 inline-flex items-center gap-3 rounded-full bg-gold-500 px-8 py-4 text-sm font-semibold tracking-[0.2em] text-bosque-900 shadow-lg shadow-gold-500/20 transition hover:bg-gold-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-300"
+    >
+      <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+      ABRIR INVITACIÓN
+    </button>
+    <p class="mt-4 text-xs text-crema/60">Toca para abrir · empezará la música 🎵</p>
+  </div>
+</div>
+
+<script>
+  const intro = document.getElementById('intro');
+  const btn = document.getElementById('btn-abrir');
+  const music = document.getElementById('xv-music') as HTMLAudioElement | null;
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function abrir() {
+    if (!intro) return;
+    document.documentElement.classList.remove('intro-lock');
+    if (music) music.play().catch(() => {/* placeholder: aún no hay audio en /public/audio */});
+    window.dispatchEvent(new CustomEvent('xv:opened'));
+    if (reduced) {
+      intro.remove();
+      return;
+    }
+    intro.classList.add('opening');
+    window.setTimeout(() => intro.classList.add('leaving'), 900);
+    window.setTimeout(() => intro.remove(), 1600);
+  }
+
+  btn?.addEventListener('click', abrir);
+</script>

@@ -5,7 +5,13 @@ Sin backend: contenido estático, confirmación de asistencia (RSVP) vía WhatsA
 y enlaces de ubicación (Google Maps). Diseño mobile-first: la invitación se
 comparte por WhatsApp y se abre casi siempre en el celular.
 
-Wireframes de todas las secciones: [`docs/wireframes.md`](docs/wireframes.md).
+Wireframes y decisiones originales: [`docs/wireframes.md`](docs/wireframes.md).
+
+## Estado
+
+**Implementado.** Landing completa con animaciones, datos placeholder y deploy
+estático listo para Vercel. Dirección visual elegida: **"Verde Profundo
+Dramático"** (verde profundo full-bleed + dorado), propuesta generada en Stitch.
 
 ## Stack
 
@@ -15,6 +21,7 @@ Wireframes de todas las secciones: [`docs/wireframes.md`](docs/wireframes.md).
   define con `@theme` en `src/styles/global.css`.
 - Font Awesome 7 Free (`@fortawesome/fontawesome-free`), importado en
   `src/layouts/Base.astro`.
+- Sin frameworks JS: interactividad con `<script>` TypeScript inline.
 - Requisito Node >= 22.12.
 - `CLAUDE.md` es un symlink a `AGENTS.md`: editar solo `AGENTS.md` mantiene
   ambos sincronizados.
@@ -28,128 +35,118 @@ npm run preview    # previsualizar build
 npx astro check    # typecheck/lint del proyecto (usa este comando para verificar cambios)
 ```
 
-`astro check` está disponible vía `@astrojs/check`. No hay tests configurados.
+Dev en background (Astro 7): `npx astro dev --host 0.0.0.0` inicia el servidor
+como daemon; gestionarlo con `npx astro dev stop|status|logs`. Con `--host`
+queda accesible desde el teléfono en la red local.
 
-## Development
+## Dirección visual elegida (con el cliente)
 
-When starting the dev server, use background mode:
+**"Verde Profundo Dramático"** — fondo verde bosque profundo full-bleed,
+tipografía dorada y acentos crema. Generada con Stitch y validada en móvil.
 
-```
-astro dev --background
-```
+### Paleta exacta (tokens en `src/styles/global.css`)
 
-Manage the background server with `astro dev stop`, `astro dev status`, and `astro dev logs`.
-
-## Decisiones de diseño (definidas con el cliente)
-
-- **Paleta**: verde manzana, blanco/crema y dorado.
-  - `manzana-*` — base `#84CC16` (Tailwind lime), `#65A30D` para textos con
-    contraste; fondo base blanco/crema `#FDFDF9` con blobs acuarela verdes sutiles.
-  - `gold-*` — `#D4AF37` / `#C9A227`; el nombre y títulos clave usan **gradiente
-    dorado animado** (shimmer, `background-clip: text`).
-- **Tipografías**: script elegante para el nombre (*Pinyon Script* o *Great
-  Vibes*), *Cormorant Garamond* para títulos, sans (Inter) para cuerpo.
-- **Ornamentos**: esquinas con flourishes SVG (laureles/ramas) dorados,
-  divisores con diamante dorado central, bordes dorados finos en tarjetas.
-- **Intro "sobre de invitación"**: pantalla inicial con monograma dorado y botón
-  "Abrir invitación"; el sobre se abre con CSS 3D (`rotateX`), libera el scroll
-  y arranca la música.
-- **Música de fondo**: arranca al pulsar "Abrir invitación" (tras interacción,
-  NUNCA autoplay sin interacción) con botón flotante para pausar/reanudar.
-- **Sin sección de regalos/datos bancarios** (decisión del cliente).
-- **Datos reales pendientes**: se implementan con placeholders en
-  `src/data/evento.ts`; el cliente los reemplaza después.
-
-## Animaciones (foco del proyecto)
-
-| Animación | Dónde | Cómo |
+| Token | Hex | Uso |
 |---|---|---|
-| Sobre 3D que se abre | Intro | CSS `rotateX` + transición, libera scroll |
-| Partículas doradas + burbujas verdes | Hero | CSS puro (keyframes, como Hero de Web_anais) |
-| Nombre letra por letra | Hero | Stagger (animation-delay por span) |
-| Reveal on scroll | Todas | `IntersectionObserver` + clases `.reveal` (fade-up/zoom/slide) |
-| Flip de números | Cuenta regresiva | Keyframe de flip/fade al cambiar el valor |
-| Shimmer dorado | Nombre, títulos | Gradiente animado en `background-clip: text` |
-| Parallax suave | Fotos | `translateY` con scroll |
-| Marquee infinito | Galería | Animación CSS, pausa al hover (solo escritorio) |
-| Pulso dorado | FAB WhatsApp | Keyframe de `box-shadow` |
+| `bosque-950` | `#071B10` | Vignette / gradientes del fondo |
+| `bosque-900` | `#0B2818` | **Fondo base** de la página |
+| `bosque-800` | `#123A26` | Tarjetas y superficies |
+| `bosque-700` | `#1A4A30` | Gradientes de fotos placeholder |
+| `gold-500` | `#D4AF37` | **Dorado principal**: botones, bordes, iconos |
+| `gold-600` | `#C9A227` | Dorado oscuro (inicio del gradiente) |
+| `gold-400` | `#E5C158` | Números del countdown, iconos del header |
+| `gold-300` | `#F1D07B` | Dorado claro (subtítulos, itálicas) |
+| `manzana-500` | `#84CC16` | Acento verde manzana (muestras dress code) |
+| `manzana-300` | `#BEF264` | Etiquetas pequeñas sobre oscuro |
+| `crema` | `#FDFDF9` | Blancos puros |
+| `crema-suave` | `#F5F2E8` | Texto principal sobre oscuro |
 
-- Todo respeta `prefers-reduced-motion` (se desactiva si el usuario lo pide).
-- El audio nunca se reproduce sin la interacción del botón "Abrir invitación".
+Tipografías (Google Fonts, cargadas en `Base.astro`):
+**Great Vibes** (script para nombre/monograma), **Playfair Display** (títulos,
+serif de la dirección elegida), **Inter** (cuerpo/UI).
 
-## Responsive (mobile-first, prioridad máxima)
+### Flujo de 3 pantallas
 
-- Diseñar primero para móvil (360–430px) y escalar con `sm:`/`md:`/`lg:` solo
-  donde hace falta.
-- **Tipografía fluida con `clamp()`**: el nombre en script escala sin desbordar.
-- Intro del sobre a pantalla completa (`100dvh`) con animación en tamaños
-  relativos (no se corta en pantallas pequeñas).
-- Countdown: grid `grid-cols-4` compacto en móvil; tarjetas más grandes en `md:`.
-- Detalles: tarjetas apiladas en móvil, 2 columnas desde `md:`.
-- Nav: hamburguesa accesible en móvil (`aria-expanded`/`aria-controls`, cierre
-  con Escape), nav horizontal desde `md:`.
-- FABs (WhatsApp y música) de 48px+ táctiles, sin tapar contenido.
-- Imágenes en WebP con `loading="lazy"` fuera del Hero; peso crítico porque
-  carga con datos móviles.
-- Deep links que abren apps del teléfono: `https://wa.me/...` y
-  `https://maps.google.com/?q=...`.
-- OG image dedicada: es lo primero que se ve al compartir el link por WhatsApp.
-- Probar en DevTools vista móvil (375px iPhone / 360px Android).
+1. **Intro · Sobre de invitación** (`IntroSobre.astro`) — overlay full-screen:
+   marco dorado con diamantes en las esquinas, monograma `SV` en script dorado,
+   "ESTÁS INVITADO A", "Mis XV Años", botón dorado **ABRIR INVITACIÓN**.
+   Al pulsar: la solapa se abre con `rotateX` 3D, se libera el scroll
+   (`html.intro-lock`) y **arranca la música**. Bloquea scroll desde el
+   `<head>` inline y se auto-remueve; con `prefers-reduced-motion` se quita sin animación.
+2. **Invitación** (`index.astro`) — landing larga con las 8 secciones en orden:
+   Hero → CuentaRegresiva → DetallesEvento → DressCode → GaleriaCarrusel →
+   RSVP → Footer (+ FAB WhatsApp).
+3. **Menú** (`Header.astro`) — barra fija con hamburguesa (abre overlay con
+   INICIO · CUENTA REGRESIVA · DETALLES · DRESS CODE · GALERÍA · CONFIRMAR
+   ASISTENCIA), nombre dorado centrado y **toggle de música** a la derecha;
+   enlace activo resaltado vía IntersectionObserver; Escape cierra.
 
-## Architecture
+## Animaciones (implementadas)
 
-Una única página (`src/pages/index.astro`) compone secciones sobre
-`src/layouts/Base.astro`, en este orden:
+| Animación | Dónde | Implementación |
+|---|---|---|
+| Sobre 3D que se abre | Intro | `.intro-flap` con `rotateX(180deg)` + transición; `leaving` → fade |
+| Shimmer dorado | Nombre, monograma, RSVP | `.gold-text`: gradiente `background-clip: text` + `shimmer` keyframes |
+| Partículas doradas | Intro, Hero, RSVP | `.sparkle` (diamantes CSS) con `sparkleFloat` |
+| Reveal on scroll | Todas las secciones | `.reveal` + IntersectionObserver (script de `Base.astro`), `.in` activa |
+| Stagger en tarjetas | Detalles | `transition-delay` escalonado por índice |
+| Flip de números | Cuenta regresiva | `.flip-num` (`rotateX`) al cambiar el valor; `setInterval` 1s |
+| Parallax suave | Foto del Hero | `translateY(scrollY*0.08)` en `scroll` passive |
+| Marquee infinito | Galería | `.marquee-track` (`translateX(-50%)`, 2 filas, una en reversa), pausa al hover, máscara de fade lateral |
+| Pulso dorado | FAB WhatsApp | `.fab-pulse` (`box-shadow` keyframes) |
+| Bounce | Chevron de scroll | `.scroll-chev` |
 
-1. `IntroSobre` — sobre de invitación animado (monograma + botón "Abrir
-   invitación"); al abrirse libera el scroll y arranca la música.
-2. `Hero` — nombre con stagger dorado, fecha, retrato con parallax y marco
-   dorado, partículas/burbujas, indicador de scroll.
-3. `CuentaRegresiva` — 4 flip cards (días/horas/min/seg) con borde dorado.
-4. `DetallesEvento` — ceremonia y recepción en tarjetas con icono FA verde,
-   botón "Cómo llegar" (Google Maps).
-5. `DressCode` — muestras de color (verde manzana, blanco, dorado) con
-   nota de reservar el dorado para la quinceañera.
-6. `GaleriaCarrusel` — marquee infinito de fotos con bordes dorados y fade
-   lateral; pausa al hover.
-7. `RSVP` — botón verde manzana "Confirmar por WhatsApp" con mensaje
-   prellenado vía `whatsappUrl(message)`.
-8. `Footer` — "Con amor, la familia de …", redes y crédito técnico.
+Todo respeta `prefers-reduced-motion: reduce` (bloque `@media` en
+`global.css`): sin shimmer/sparkles/marquee/parallax, reveal estático y la
+intro se descarta sin animación.
 
-Comunes: `Header.astro` (nav fija, hamburguesa en móvil, enlace activo vía
-IntersectionObserver), `WhatsAppFab.astro` (pulso dorado), `MusicToggle.astro`
-(pausa/reanudar audio), ornamentos SVG compartidos.
+## Música de fondo
 
-## Contenido centralizado (editar aquí, NO hardcodear textos en componentes)
+- `<audio id="xv-music" src="/audio/xv-fondo.mp3" loop>` en `Base.astro`.
+- Arranca SOLO tras la interacción del botón "ABRIR INVITACIÓN" (nunca
+  autoplay). El toggle del header pausa/reanuda e intercambia icono
+  (`fa-music` ↔ `fa-pause`) con `aria-pressed`.
+- **Pendiente**: agregar el archivo real en `public/audio/xv-fondo.mp3` —
+  hoy la ruta es un placeholder y `play()` falla silenciosamente (catch).
 
-- `src/data/evento.ts` — datos del evento con **placeholders**: nombre de la
-  quinceañera, fecha/hora, ceremonia y recepción (nombre, dirección,
-  coordenadas y link a maps), dress code, teléfono/WhatsApp de contacto, redes.
-  Exporta `EVENTO` y `whatsappUrl(message)`.
-- Reemplazar placeholders por datos reales cuando el cliente los entregue
-  (nombre, fecha, venues, WhatsApp, fotos).
+## Assets
 
-## Assets (`public/`)
+- Fotos y audio son **placeholders**: retrato y galería se pintan con
+  gradientes CSS + icono `fa-image` (`Hero.astro`, `GaleriaCarrusel.astro`).
+- Al tener fotos reales: convertir a WebP, `loading="lazy"` fuera del Hero,
+  reemplazar los tiles de la galería por `<img>`; og-image dedicada para la
+  tarjeta de WhatsApp (`public/og-image.png`), favicons 32/192/512.
 
-- Retrato principal del Hero, fotos placeholder en `public/galeria/`,
-  `favicon-32.png`, `favicon-192.png`, `favicon-512.png`, `og-image.png`
-  (OG/Twitter), `audio/` (música de fondo).
-- Convertir fotos a WebP; optimizar todo (se comparte por WhatsApp y carga
-  desde el celular).
+## Contenido centralizado (editar aquí, NO hardcodear textos)
+
+- `src/data/evento.ts` — `EVENTO` (nombre `Sofía Valentina` placeholder, fecha
+  ISO `2027-07-25T18:00:00-04:00`, ceremonia/recepción con links a Maps,
+  WhatsApp `584120000000` placeholder, redes, familia, crédito `Gocolin`),
+  `whatsappUrl(message)` y `RSVP_MSG`.
+- Reemplazar placeholders por datos reales cuando el cliente los entregue.
+- Componentes del orden de la página: `src/pages/index.astro`.
 
 ## Conventions
 
 - Todo el texto visible en español; el HTML usa `lang="es"`.
 - Mobile-first con Tailwind; plantilla base en `Base.astro` (title/description
   props con fallback a `EVENTO`).
-- Accesibilidad: skip-link, `aria-expanded`/`aria-controls` en hamburguesa,
-  `aria-label` en iconos y enlaces, cierre de modales y menú con Escape,
-  `prefers-reduced-motion` en todas las animaciones, audio sin autoplay.
+- Accesibilidad: `aria-expanded`/`aria-controls` en hamburguesa, `aria-pressed`
+  en música, `aria-label` en iconos y enlaces, cierre de menú con Escape,
+  `prefers-reduced-motion`, audio sin autoplay, `role="dialog"` en intro/menú.
 - Interactividad con `<script>` TypeScript inline en cada componente; sin
   frameworks JS.
-- SEO: JSON-LD `Event` (fecha, venue), Open Graph (`/og-image.png`), Twitter
-  card y favicon en `Base.astro`; actualizar también `site` en
-  `astro.config.mjs` si cambia el dominio.
+- SEO: JSON-LD `Event` en `Base.astro`, Open Graph y Twitter card; actualizar
+  `site` en `astro.config.mjs` al asignar el dominio real.
+
+## Diseño de referencia (Stitch)
+
+- Proyecto Stitch: "Invitación XV Años — Completa" (`projects/3905655131757655961`)
+  — pantallas del estilo elegido: "Verde Profundo Dramático" (base),
+  "Sobre de Invitación - XV Sofía Valentina", "Menú de Navegación…".
+- Design system del proyecto: `assets/b563cb4f189b4c36ab30cf259ea9cc8a`
+  ("Quinceañera Celebration"). Variantes descartadas (tonos alternativos de
+  verde, blanco marfil, editorial) siguen disponibles ahí para remixar.
 
 ## Deployment (Vercel)
 
