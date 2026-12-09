@@ -1,5 +1,9 @@
 # Wireframes — Invitación XV Años
 
+> **Actualización**: la dirección elegida es **"Verde Profundo Dramático"**
+> (verde bosque + dorado + crema) y el verde manzana fue retirado de la
+> paleta. Este documento se conserva como referencia del plan original.
+
 Vista móvil (360–430px), que es la prioridad: la invitación se comparte por
 WhatsApp y se abre casi siempre en el teléfono. En escritorio los cambios son
 mínimos: tarjetas de detalles en 2 columnas, nav horizontal en vez de

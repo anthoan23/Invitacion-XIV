@@ -15,7 +15,7 @@ Vercel.
 ## Concepto de diseño
 
 - **Paleta**: verde bosque profundo `#0B2818` full-bleed + dorado `#D4AF37`
-  + crema `#FDFDF9`, con acentos de verde manzana `#84CC16`
+  + crema `#FDFDF9` (sin verde manzana — se retiró a pedido del cliente)
 - **Tipografía**: *Great Vibes* (script del nombre), *Playfair Display*
   (títulos), *Inter* (cuerpo)
 - **Nombre y títulos con gradiente dorado shimmer** · ornamentos: marco dorado

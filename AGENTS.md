@@ -43,6 +43,8 @@ queda accesible desde el teléfono en la red local.
 
 **"Verde Profundo Dramático"** — fondo verde bosque profundo full-bleed,
 tipografía dorada y acentos crema. Generada con Stitch y validada en móvil.
+La paleta es **solo verde profundo + dorado + crema**: el verde manzana
+`#84CC16` fue retirado a pedido del cliente.
 
 ### Paleta exacta (tokens en `src/styles/global.css`)
 
@@ -51,13 +53,11 @@ tipografía dorada y acentos crema. Generada con Stitch y validada en móvil.
 | `bosque-950` | `#071B10` | Vignette / gradientes del fondo |
 | `bosque-900` | `#0B2818` | **Fondo base** de la página |
 | `bosque-800` | `#123A26` | Tarjetas y superficies |
-| `bosque-700` | `#1A4A30` | Gradientes de fotos placeholder |
+| `bosque-700` | `#1A4A30` | Muestra "Verde" del dress code / gradientes |
 | `gold-500` | `#D4AF37` | **Dorado principal**: botones, bordes, iconos |
 | `gold-600` | `#C9A227` | Dorado oscuro (inicio del gradiente) |
 | `gold-400` | `#E5C158` | Números del countdown, iconos del header |
-| `gold-300` | `#F1D07B` | Dorado claro (subtítulos, itálicas) |
-| `manzana-500` | `#84CC16` | Acento verde manzana (muestras dress code) |
-| `manzana-300` | `#BEF264` | Etiquetas pequeñas sobre oscuro |
+| `gold-300` | `#F1D07B` | Dorado claro (subtítulos, itálicas, etiquetas pequeñas) |
 | `crema` | `#FDFDF9` | Blancos puros |
 | `crema-suave` | `#F5F2E8` | Texto principal sobre oscuro |
 
