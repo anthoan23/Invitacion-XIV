@@ -33,6 +33,9 @@ const brillos = [
 ];
 ---
 
+<!-- Fondo fijo: bayou encantado (Princess Tiana / Nueva Orleans) -->
+<div class="bg-layer" aria-hidden="true"></div>
+
 <div class="bfly-layer" aria-hidden="true">
   {
     mariposas.map((m, i) => (
@@ -74,6 +77,15 @@ const brillos = [
 </div>
 
 <style>
+  /* Fondo fijo: imagen del bayou + velo para legibilidad del texto */
+  .bg-layer {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    background:
+      linear-gradient(rgba(7, 27, 16, 0.38), rgba(7, 27, 16, 0.52)),
+      url('/img/bayou-fondo.webp') center / cover no-repeat #0b2818;
+  }
   .bfly-layer {
     position: fixed;
     inset: 0;

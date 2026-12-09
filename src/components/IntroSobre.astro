@@ -145,7 +145,11 @@ import { EVENTO } from '../data/evento';
   function abrir() {
     if (!intro) return;
     document.documentElement.classList.remove('intro-lock');
-    if (music) music.play().catch(() => {/* placeholder: aún no hay audio en /public/audio */});
+    if (music) {
+      music.volume = 0.65; // volumen agradable para música de fondo
+      music.currentTime = 0; // siempre desde el principio de la canción
+      music.play().catch(() => {/* el usuario podría necesitar otra interacción; el toggle del header permite reanudar */});
+    }
     window.dispatchEvent(new CustomEvent('xv:opened'));
     if (reduced) {
       intro.remove();

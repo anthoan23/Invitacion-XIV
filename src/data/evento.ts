@@ -5,17 +5,17 @@
 
 export const EVENTO = {
   /** Nombre de la quinceañera (placeholder) */
-  nombre: 'Bárbara Valentina',
+  nombre: 'Barbara Valentina',
   iniciales: 'BV',
   titulo: 'Mis XV Años',
-  /** ISO con zona horaria — placeholder */
-  fecha: '2027-07-25T18:00:00-04:00',
-  fechaLarga: 'SÁBADO · 25 DE JULIO · 2027 · 6:00 PM',
-  /** Fecha límite para confirmar (placeholder) */
-  rsvpLimite: '25 de junio',
+  /** ISO con zona horaria */
+  fecha: '2026-12-29T20:00:00-04:00',
+  fechaLarga: 'MARTES · 29 DE DICIEMBRE · 2026 · 8:00 PM',
+  /** Fecha límite para confirmar (placeholder — por confirmar) */
+  rsvpLimite: '26 de diciembre',
   ceremonia: {
     nombre: 'Iglesia San José',
-    hora: '6:00 PM',
+    hora: '8:00 PM',
     maps: 'https://maps.google.com/?q=Iglesia+San+Jos%C3%A9+Barquisimeto'
   },
   recepcion: {
@@ -26,7 +26,7 @@ export const EVENTO = {
   /** WhatsApp de contacto (placeholder) */
   whatsapp: '584120000000',
   telefonoVisible: '+58 412-000-00-00',
-  familia: 'la familia de Bárbara',
+  familia: 'la familia de Barbara',
   credito: 'Gocolin',
   redes: [
     { nombre: 'Instagram', url: 'https://instagram.com/barbaravalentina.xv', icono: 'fa-brands fa-instagram' },

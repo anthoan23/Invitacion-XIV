@@ -46,7 +46,8 @@ const jsonld = {
   </head>
   <body class="min-h-dvh font-sans antialiased">
     <slot />
-    <audio id="xv-music" src="/audio/xv-fondo.mp3" loop preload="none"></audio>
+    <!-- Música: Ma Belle Evangeline (instrumental). preload="auto" para que arranque al instante al abrir el sobre -->
+    <audio id="xv-music" src="/audio/xv-fondo.mp3" loop preload="auto"></audio>
     <script>
       // Reveal on scroll (respeta prefers-reduced-motion vía CSS)
       const els = document.querySelectorAll('.reveal');

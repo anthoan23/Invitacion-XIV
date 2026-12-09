@@ -102,12 +102,15 @@ intro se descarta sin animación.
 
 ## Música de fondo
 
-- `<audio id="xv-music" src="/audio/xv-fondo.mp3" loop>` en `Base.astro`.
+- `<audio id="xv-music" src="/audio/xv-fondo.mp3" loop preload="auto">` en `Base.astro`.
+- Canción: **Ma Belle Evangeline (instrumental)**, de *La Princesa y el Sapo*
+  (coincide con la ilustración del sapo y la princesa de la intro). Archivo:
+  `public/audio/xv-fondo.mp3` (1:54, MP3 128 kbps, silencios recortados y
+  fade de entrada/salida para un bucle suave).
 - Arranca SOLO tras la interacción del botón "ABRIR INVITACIÓN" (nunca
-  autoplay). El toggle del header pausa/reanuda e intercambia icono
-  (`fa-music` ↔ `fa-pause`) con `aria-pressed`.
-- **Pendiente**: agregar el archivo real en `public/audio/xv-fondo.mp3` —
-  hoy la ruta es un placeholder y `play()` falla silenciosamente (catch).
+  autoplay): al pulsar el sello se fija `currentTime = 0` (siempre desde el
+  principio de la canción), volumen 0.65 y `play()`. El toggle del header
+  pausa/reanuda e intercambia icono (`fa-music` ↔ `fa-pause`) con `aria-pressed`.
 
 ## Assets
 
