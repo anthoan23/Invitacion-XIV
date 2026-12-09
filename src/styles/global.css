@@ -102,11 +102,6 @@ body {
   50% { transform: rotate(45deg) translateY(-12px); opacity: 0.9; }
 }
 
-/* ===== Hero: retrato con parallax ===== */
-#hero-photo {
-  will-change: transform;
-}
-
 /* ===== Indicador de scroll ===== */
 .scroll-chev {
   animation: chevBounce 1.8s ease-in-out infinite;

@@ -13,6 +13,14 @@ export const EVENTO = {
   fechaLarga: 'MARTES · 29 DE DICIEMBRE · 2026 · 8:00 PM',
   /** Fecha límite para confirmar (placeholder — por confirmar) */
   rsvpLimite: '26 de diciembre',
+  /** Descripciones del código de vestimenta (por sección de invitado) */
+  dressCode: {
+    etiqueta: 'FORMAL · ETIQUETA',
+    mujeres:
+      'Vestido largo o midi de gala, con tacones o sandalias elegantes. Evita el verde — es el color de la quinceañera — y los estampados muy llamativos.',
+    hombres:
+      'Traje formal con corbata o esmoquin, camisa de vestir y zapatos de vestir. Evita el verde — es el color de la quinceañera — y la vestimenta deportiva.'
+  },
   ceremonia: {
     nombre: 'Iglesia San José',
     hora: '8:00 PM',
