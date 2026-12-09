@@ -32,6 +32,13 @@ html.intro-lock body {
   overflow: hidden;
 }
 
+/* Contenido por encima de la capa de mariposas (z-0) */
+main,
+footer {
+  position: relative;
+  z-index: 1;
+}
+
 body {
   background:
     radial-gradient(1200px 600px at 50% -10%, rgba(26, 74, 48, 0.55), transparent 60%),

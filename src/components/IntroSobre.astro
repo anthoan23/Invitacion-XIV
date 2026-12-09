@@ -4,46 +4,102 @@ import { EVENTO } from '../data/evento';
 
 <div
   id="intro"
-  class="fixed inset-0 z-[100] flex items-center justify-center overflow-hidden bg-bosque-950"
+  class="fixed inset-0 z-[100] flex flex-col items-center justify-center overflow-hidden bg-bosque-950"
   role="dialog"
   aria-modal="true"
   aria-label="Abrir invitación"
 >
-  <div class="intro-flap" aria-hidden="true"></div>
-  <div class="intro-content relative z-10 flex flex-col items-center px-8 text-center">
-    <!-- Marco dorado -->
-    <div class="pointer-events-none absolute inset-x-5 inset-y-5 border border-gold-500/50" aria-hidden="true">
-      <span class="absolute left-3 top-3 block h-2 w-2 rotate-45 bg-gold-500"></span>
-      <span class="absolute right-3 top-3 block h-2 w-2 rotate-45 bg-gold-500"></span>
-      <span class="absolute bottom-3 left-3 block h-2 w-2 rotate-45 bg-gold-500"></span>
-      <span class="absolute bottom-3 right-3 block h-2 w-2 rotate-45 bg-gold-500"></span>
-    </div>
-
-    <!-- Monograma -->
-    <span class="sparkle" style="top: 16%; left: 22%; animation-delay: 0s" aria-hidden="true"></span>
-    <span class="sparkle" style="top: 22%; right: 24%; animation-delay: 1.2s" aria-hidden="true"></span>
-    <span class="sparkle" style="bottom: 34%; left: 18%; animation-delay: 2.1s" aria-hidden="true"></span>
-    <span class="sparkle" style="bottom: 30%; right: 20%; animation-delay: 0.6s" aria-hidden="true"></span>
-
-    <p class="font-script text-7xl leading-none gold-text" aria-hidden="true">{EVENTO.iniciales}</p>
-    <p class="mt-6 text-xs font-medium tracking-[0.35em] text-crema/80">ESTÁS INVITADO A</p>
-    <p class="mt-2 font-script text-5xl gold-text">{EVENTO.titulo}</p>
-    <div class="mt-6 flex items-center gap-3" aria-hidden="true">
-      <span class="h-px w-16 bg-gold-500/80"></span>
-      <span class="block h-2 w-2 rotate-45 bg-gold-500"></span>
-      <span class="h-px w-16 bg-gold-500/80"></span>
-    </div>
-
-    <button
-      id="btn-abrir"
-      type="button"
-      class="mt-10 inline-flex items-center gap-3 rounded-full bg-gold-500 px-8 py-4 text-sm font-semibold tracking-[0.2em] text-bosque-900 shadow-lg shadow-gold-500/20 transition hover:bg-gold-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-300"
-    >
-      <i class="fa-solid fa-envelope" aria-hidden="true"></i>
-      ABRIR INVITACIÓN
-    </button>
-    <p class="mt-4 text-xs text-crema/60">Toca para abrir · empezará la música 🎵</p>
+  <!-- Mariposas doradas de la intro -->
+  <div class="ifly" style="left: 12%; top: 20%; --s: 22px; --dly: -2s" aria-hidden="true">
+    <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="wgold-intro-1" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#F7E7B4"></stop>
+          <stop offset="0.5" stop-color="#E5C158"></stop>
+          <stop offset="1" stop-color="#C9A227"></stop>
+        </linearGradient>
+      </defs>
+      <g class="wl">
+        <path d="M46 44 C34 18 8 20 10 40 C12 54 30 56 46 50 Z" fill="url(#wgold-intro-1)"></path>
+        <path d="M46 58 C34 62 18 72 26 82 C34 90 44 74 46 64 Z" fill="url(#wgold-intro-1)" opacity="0.85"></path>
+      </g>
+      <g class="wr">
+        <path d="M54 44 C66 18 92 20 90 40 C88 54 70 56 54 50 Z" fill="url(#wgold-intro-1)"></path>
+        <path d="M54 58 C66 62 82 72 74 82 C66 90 56 74 54 64 Z" fill="url(#wgold-intro-1)" opacity="0.85"></path>
+      </g>
+      <ellipse cx="50" cy="54" rx="3" ry="15" fill="#C9A227"></ellipse>
+      <path d="M48 40 C44 32 40 28 36 26 M52 40 C56 32 60 28 64 26" stroke="#C9A227" stroke-width="1.6" stroke-linecap="round" fill="none"></path>
+    </svg>
   </div>
+  <div class="ifly" style="right: 12%; top: 64%; --s: 18px; --dly: -5s" aria-hidden="true">
+    <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="wgold-intro-2" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#F7E7B4"></stop>
+          <stop offset="0.5" stop-color="#E5C158"></stop>
+          <stop offset="1" stop-color="#C9A227"></stop>
+        </linearGradient>
+      </defs>
+      <g class="wl">
+        <path d="M46 44 C34 18 8 20 10 40 C12 54 30 56 46 50 Z" fill="url(#wgold-intro-2)"></path>
+        <path d="M46 58 C34 62 18 72 26 82 C34 90 44 74 46 64 Z" fill="url(#wgold-intro-2)" opacity="0.85"></path>
+      </g>
+      <g class="wr">
+        <path d="M54 44 C66 18 92 20 90 40 C88 54 70 56 54 50 Z" fill="url(#wgold-intro-2)"></path>
+        <path d="M54 58 C66 62 82 72 74 82 C66 90 56 74 54 64 Z" fill="url(#wgold-intro-2)" opacity="0.85"></path>
+      </g>
+      <ellipse cx="50" cy="54" rx="3" ry="15" fill="#C9A227"></ellipse>
+      <path d="M48 40 C44 32 40 28 36 26 M52 40 C56 32 60 28 64 26" stroke="#C9A227" stroke-width="1.6" stroke-linecap="round" fill="none"></path>
+    </svg>
+  </div>
+
+  <!-- Escena: sobre con sello de cera -->
+  <div class="env-scene">
+    <button id="btn-abrir" type="button" class="env" aria-label="Abrir invitación">
+      <!-- Cuerpo del sobre -->
+      <span class="env-body" aria-hidden="true"></span>
+
+      <!-- Carta dentro del sobre (asciende al abrir) -->
+      <span class="env-letter" aria-hidden="true">
+        <span class="font-script text-5xl leading-none" style="background: linear-gradient(100deg, #c9a227, #e5c158 45%, #c9a227); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;">{EVENTO.iniciales}</span>
+        <span class="mt-1 font-serif text-[11px] tracking-[0.35em] text-bosque-800">{EVENTO.titulo.toUpperCase()}</span>
+        <span class="mt-2 block h-px w-10 bg-gold-500/70"></span>
+        <span class="mt-2 font-script text-xl text-bosque-800">{EVENTO.nombre}</span>
+      </span>
+
+      <!-- Frente del sobre (bolsillo): oculta la carta, deja ver solo la V al abrir -->
+      <span class="env-pocket" aria-hidden="true"></span>
+
+      <!-- Solapa (3D: frente verde + forro dorado) -->
+      <span class="env-flap" aria-hidden="true">
+        <svg class="ff" viewBox="0 0 100 72" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="envfg" x1="0" y1="0" x2="0.4" y2="1">
+              <stop offset="0" stop-color="#164a2e"></stop>
+              <stop offset="1" stop-color="#0f3322"></stop>
+            </linearGradient>
+          </defs>
+          <polygon points="0,0 100,0 50,70" fill="url(#envfg)" stroke="#D4AF37" stroke-width="0.9" stroke-linejoin="round"></polygon>
+        </svg>
+        <svg class="fb" viewBox="0 0 100 72" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="envbg" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#F7E7B4"></stop>
+              <stop offset="1" stop-color="#D4AF37"></stop>
+            </linearGradient>
+          </defs>
+          <polygon points="0,0 100,0 50,70" fill="url(#envbg)" stroke="#B8860B" stroke-width="0.9" stroke-linejoin="round"></polygon>
+        </svg>
+      </span>
+
+      <!-- Sello de cera dorado -->
+      <span class="env-seal" aria-hidden="true">
+        <span class="font-script text-2xl leading-none">{EVENTO.iniciales}</span>
+      </span>
+    </button>
+  </div>
+
+  <p class="intro-hint relative z-10 mt-8 text-xs text-crema/60">Toca el sello para abrir · empezará la música 🎵</p>
 </div>
 
 <script>
@@ -61,10 +117,207 @@ import { EVENTO } from '../data/evento';
       intro.remove();
       return;
     }
+    // Secuencia: sello se levanta -> solapa 3D -> carta asciende -> desvanecer
     intro.classList.add('opening');
-    window.setTimeout(() => intro.classList.add('leaving'), 900);
-    window.setTimeout(() => intro.remove(), 1600);
+    window.setTimeout(() => intro.classList.add('leaving'), 2000);
+    window.setTimeout(() => intro.remove(), 2700);
   }
 
   btn?.addEventListener('click', abrir);
 </script>
+
+<style>
+  .env-scene {
+    position: relative;
+    z-index: 10;
+    perspective: 900px;
+    transition: opacity 0.55s ease 1.85s;
+  }
+  #intro.opening .env-scene {
+    opacity: 0;
+  }
+  .env {
+    position: relative;
+    display: block;
+    width: min(78vw, 300px);
+    aspect-ratio: 10 / 7;
+    padding: 0;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    transform-style: preserve-3d;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .env:focus-visible {
+    outline: 2px solid #f1d07b;
+    outline-offset: 8px;
+    border-radius: 12px;
+  }
+
+  /* Cuerpo */
+  .env-body {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    border-radius: 10px;
+    background: linear-gradient(165deg, #164a2e 0%, #0f3322 55%, #0b2818 100%);
+    border: 1px solid rgba(212, 175, 55, 0.55);
+    box-shadow:
+      0 26px 50px -22px rgba(0, 0, 0, 0.65),
+      inset 0 0 0 4px rgba(212, 175, 55, 0.07);
+  }
+
+  /* Carta interior */
+  .env-letter {
+    position: absolute;
+    left: 6%;
+    right: 6%;
+    top: 9%;
+    bottom: 9%;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    background: linear-gradient(160deg, #fdfdf9 0%, #f3efe2 100%);
+    border: 1px solid rgba(201, 162, 39, 0.5);
+    box-shadow: 0 12px 26px -14px rgba(0, 0, 0, 0.55);
+    transform: translateY(4%);
+    transition: transform 0.85s cubic-bezier(0.2, 0.7, 0.3, 1) 0.85s;
+  }
+  #intro.opening .env-letter {
+    transform: translateY(-82%);
+  }
+
+  /* Bolsillo frontal: cubre la carta salvo la V central (la tapa la solapa) */
+  .env-pocket {
+    position: absolute;
+    inset: 1px;
+    z-index: 3;
+    border-radius: 10px;
+    background: linear-gradient(165deg, #164a2e 0%, #0f3322 55%, #0b2818 100%);
+    clip-path: polygon(0 0, 0 100%, 100% 100%, 100% 0, 50% 56%);
+  }
+
+  /* Solapa 3D */
+  .env-flap {
+    position: absolute;
+    left: -1px;
+    right: -1px;
+    top: -1px;
+    height: 58%;
+    z-index: 3;
+    transform-style: preserve-3d;
+    transform-origin: top center;
+    transition:
+      transform 0.7s cubic-bezier(0.6, 0.05, 0.3, 1) 0.25s,
+      opacity 0.3s ease 0.85s;
+  }
+  #intro.opening .env-flap {
+    transform: rotateX(180deg);
+    opacity: 0;
+  }
+  .env-flap svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+  }
+  .env-flap .fb {
+    transform: rotateX(180deg);
+  }
+
+  /* Sello de cera dorado */
+  .env-seal {
+    position: absolute;
+    left: 50%;
+    top: 56%;
+    z-index: 4;
+    width: 62px;
+    height: 62px;
+    margin-left: -31px;
+    margin-top: -30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 47% 53% 50% 50% / 52% 48% 54% 46%;
+    background: radial-gradient(circle at 35% 30%, #f7e7b4 0%, #e5c158 38%, #c9a227 68%, #a8801a 100%);
+    box-shadow:
+      inset 0 2px 6px rgba(255, 246, 214, 0.55),
+      inset 0 -4px 9px rgba(110, 82, 8, 0.5),
+      0 7px 16px -6px rgba(0, 0, 0, 0.6);
+    color: #7a5e12;
+    text-shadow: 0 1px 0 rgba(255, 240, 200, 0.6), 0 -1px 1px rgba(90, 66, 6, 0.35);
+    transition: transform 0.35s ease 0.15s, opacity 0.35s ease 0.55s;
+  }
+  .env-seal::after {
+    content: '';
+    position: absolute;
+    inset: 7px;
+    border-radius: inherit;
+    border: 1.5px dashed rgba(110, 82, 8, 0.35);
+  }
+  #intro.opening .env-seal {
+    transform: translateY(-16px) rotate(-10deg) scale(1.1);
+    opacity: 0;
+  }
+
+  .intro-hint {
+    transition: opacity 0.3s ease;
+  }
+  #intro.opening .intro-hint {
+    opacity: 0;
+  }
+
+  /* Mariposas de la intro */
+  .ifly {
+    position: absolute;
+    z-index: 30;
+    width: var(--s);
+    height: var(--s);
+    opacity: 0.8;
+    filter: drop-shadow(0 0 6px rgba(212, 175, 55, 0.35));
+    pointer-events: none;
+  }
+  .ifly svg {
+    width: 100%;
+    height: 100%;
+    animation: ifly-bob 3.2s ease-in-out infinite alternate;
+  }
+  .ifly .wl,
+  .ifly .wr {
+    transform-box: fill-box;
+  }
+  .ifly .wl {
+    transform-origin: 100% 50%;
+    animation: ifly-flap 0.8s ease-in-out infinite alternate;
+  }
+  .ifly .wr {
+    transform-origin: 0% 50%;
+    animation: ifly-flap 0.8s ease-in-out infinite alternate;
+  }
+  @keyframes ifly-bob {
+    from { transform: translateY(-3px) rotate(-4deg); }
+    to { transform: translateY(3px) rotate(4deg); }
+  }
+  @keyframes ifly-flap {
+    from { transform: scaleX(1); }
+    to { transform: scaleX(0.35); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ifly svg,
+    .ifly .wl,
+    .ifly .wr {
+      animation: none;
+    }
+    .env-scene,
+    .intro-hint,
+    .env-letter,
+    .env-flap,
+    .env-seal {
+      transition: none;
+    }
+  }
+</style>

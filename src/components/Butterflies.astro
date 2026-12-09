@@ -1,0 +1,122 @@
+---
+/**
+ * Capa decorativa: mariposas doradas volando en el fondo.
+ * Solo CSS + SVG inline (sin JS). Respeta prefers-reduced-motion.
+ * Ajusta cantidad/posición/tamaño editando el arreglo `mariposas`.
+ */
+const mariposas = [
+  { x: '5%', y: '20%', s: 26, dur: 72, delay: 0, tipo: 1 },
+  { x: '70%', y: '30%', s: 20, dur: 88, delay: -30, tipo: 2 },
+  { x: '10%', y: '60%', s: 18, dur: 66, delay: -45, tipo: 3 },
+  { x: '82%', y: '70%', s: 30, dur: 58, delay: -12, tipo: 2 },
+  { x: '45%', y: '85%', s: 22, dur: 96, delay: -60, tipo: 1 },
+  { x: '35%', y: '8%', s: 16, dur: 80, delay: -20, tipo: 3 }
+];
+---
+
+<div class="bfly-layer" aria-hidden="true">
+  {
+    mariposas.map((m, i) => (
+      <div class={`bfly f${m.tipo}`} style={`left:${m.x};top:${m.y};--s:${m.s}px;--dur:${m.dur}s;--dly:${m.delay}s;`}>
+        <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id={`wgold-${i}`} x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#F7E7B4" />
+              <stop offset="0.5" stop-color="#E5C158" />
+              <stop offset="1" stop-color="#C9A227" />
+            </linearGradient>
+          </defs>
+          <g class="wl">
+            <path d="M46 44 C34 18 8 20 10 40 C12 54 30 56 46 50 Z" fill={`url(#wgold-${i})`} />
+            <path d="M46 58 C34 62 18 72 26 82 C34 90 44 74 46 64 Z" fill={`url(#wgold-${i})`} opacity="0.85" />
+          </g>
+          <g class="wr">
+            <path d="M54 44 C66 18 92 20 90 40 C88 54 70 56 54 50 Z" fill={`url(#wgold-${i})`} />
+            <path d="M54 58 C66 62 82 72 74 82 C66 90 56 74 54 64 Z" fill={`url(#wgold-${i})`} opacity="0.85" />
+          </g>
+          <ellipse cx="50" cy="54" rx="3" ry="15" fill="#C9A227" />
+          <path d="M48 40 C44 32 40 28 36 26 M52 40 C56 32 60 28 64 26" stroke="#C9A227" stroke-width="1.6" stroke-linecap="round" fill="none" />
+        </svg>
+      </div>
+    ))
+  }
+</div>
+
+<style>
+  .bfly-layer {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  .bfly {
+    position: absolute;
+    width: var(--s);
+    height: var(--s);
+    opacity: 0.75;
+    filter: drop-shadow(0 0 6px rgba(212, 175, 55, 0.35));
+    animation: bfly-fly var(--dur) ease-in-out infinite alternate;
+    animation-delay: var(--dly);
+  }
+  .f2 {
+    animation-name: bfly-fly2;
+  }
+  .f3 {
+    animation-name: bfly-fly3;
+  }
+  .bfly svg {
+    width: 100%;
+    height: 100%;
+    animation: bfly-bob 3.4s ease-in-out infinite alternate;
+  }
+  .wl,
+  .wr {
+    transform-box: fill-box;
+  }
+  .wl {
+    transform-origin: 100% 50%;
+    animation: bfly-flap 0.8s ease-in-out infinite alternate;
+  }
+  .wr {
+    transform-origin: 0% 50%;
+    animation: bfly-flap 0.8s ease-in-out infinite alternate;
+  }
+  @keyframes bfly-fly {
+    0% { transform: translate(0, 0) rotate(-8deg); }
+    20% { transform: translate(22vw, -12vh) rotate(6deg); }
+    45% { transform: translate(48vw, 6vh) rotate(-6deg); }
+    70% { transform: translate(28vw, 18vh) rotate(5deg); }
+    100% { transform: translate(6vw, -6vh) rotate(-7deg); }
+  }
+  @keyframes bfly-fly2 {
+    0% { transform: translate(0, 0) rotate(6deg); }
+    25% { transform: translate(-30vw, 10vh) rotate(-7deg); }
+    50% { transform: translate(-55vw, -8vh) rotate(5deg); }
+    75% { transform: translate(-30vw, -14vh) rotate(-4deg); }
+    100% { transform: translate(-5vw, 4vh) rotate(7deg); }
+  }
+  @keyframes bfly-fly3 {
+    0% { transform: translate(0, 0) rotate(-5deg); }
+    30% { transform: translate(16vw, -10vh) rotate(8deg); }
+    60% { transform: translate(-12vw, -16vh) rotate(-7deg); }
+    85% { transform: translate(6vw, -4vh) rotate(4deg); }
+    100% { transform: translate(-8vw, 8vh) rotate(-5deg); }
+  }
+  @keyframes bfly-bob {
+    from { transform: translateY(-3px) rotate(-3deg); }
+    to { transform: translateY(3px) rotate(3deg); }
+  }
+  @keyframes bfly-flap {
+    from { transform: scaleX(1); }
+    to { transform: scaleX(0.35); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .bfly,
+    .bfly svg,
+    .wl,
+    .wr {
+      animation: none;
+    }
+  }
+</style>

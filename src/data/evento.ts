@@ -5,8 +5,8 @@
 
 export const EVENTO = {
   /** Nombre de la quinceañera (placeholder) */
-  nombre: 'Sofía Valentina',
-  iniciales: 'SV',
+  nombre: 'Bárbara Valentina',
+  iniciales: 'BV',
   titulo: 'Mis XV Años',
   /** ISO con zona horaria — placeholder */
   fecha: '2027-07-25T18:00:00-04:00',
@@ -26,10 +26,10 @@ export const EVENTO = {
   /** WhatsApp de contacto (placeholder) */
   whatsapp: '584120000000',
   telefonoVisible: '+58 412-000-00-00',
-  familia: 'la familia de Sofía',
+  familia: 'la familia de Bárbara',
   credito: 'Gocolin',
   redes: [
-    { nombre: 'Instagram', url: 'https://instagram.com/sofiavalentina.xv', icono: 'fa-brands fa-instagram' },
+    { nombre: 'Instagram', url: 'https://instagram.com/barbaravalentina.xv', icono: 'fa-brands fa-instagram' },
     { nombre: 'WhatsApp', url: '#rsvp', icono: 'fa-brands fa-whatsapp' },
     { nombre: 'Ubicación', url: '#detalles', icono: 'fa-solid fa-location-dot' }
   ]
