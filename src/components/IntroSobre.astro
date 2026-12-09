@@ -4,54 +4,74 @@ import { EVENTO } from '../data/evento';
 
 <div
   id="intro"
-  class="fixed inset-0 z-[100] flex flex-col items-center justify-center overflow-hidden bg-bosque-950"
+  class="intro-bg fixed inset-0 z-[100] flex flex-col items-center justify-center overflow-hidden"
   role="dialog"
   aria-modal="true"
   aria-label="Abrir invitación"
 >
-  <!-- Mariposas doradas de la intro -->
-  <div class="ifly" style="left: 12%; top: 20%; --s: 22px; --dly: -2s" aria-hidden="true">
-    <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <linearGradient id="wgold-intro-1" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stop-color="#F7E7B4"></stop>
-          <stop offset="0.5" stop-color="#E5C158"></stop>
-          <stop offset="1" stop-color="#C9A227"></stop>
-        </linearGradient>
-      </defs>
-      <g class="wl">
-        <path d="M46 44 C34 18 8 20 10 40 C12 54 30 56 46 50 Z" fill="url(#wgold-intro-1)"></path>
-        <path d="M46 58 C34 62 18 72 26 82 C34 90 44 74 46 64 Z" fill="url(#wgold-intro-1)" opacity="0.85"></path>
-      </g>
-      <g class="wr">
-        <path d="M54 44 C66 18 92 20 90 40 C88 54 70 56 54 50 Z" fill="url(#wgold-intro-1)"></path>
-        <path d="M54 58 C66 62 82 72 74 82 C66 90 56 74 54 64 Z" fill="url(#wgold-intro-1)" opacity="0.85"></path>
-      </g>
-      <ellipse cx="50" cy="54" rx="3" ry="15" fill="#C9A227"></ellipse>
-      <path d="M48 40 C44 32 40 28 36 26 M52 40 C56 32 60 28 64 26" stroke="#C9A227" stroke-width="1.6" stroke-linecap="round" fill="none"></path>
-    </svg>
-  </div>
-  <div class="ifly" style="right: 12%; top: 64%; --s: 18px; --dly: -5s" aria-hidden="true">
-    <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <linearGradient id="wgold-intro-2" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stop-color="#F7E7B4"></stop>
-          <stop offset="0.5" stop-color="#E5C158"></stop>
-          <stop offset="1" stop-color="#C9A227"></stop>
-        </linearGradient>
-      </defs>
-      <g class="wl">
-        <path d="M46 44 C34 18 8 20 10 40 C12 54 30 56 46 50 Z" fill="url(#wgold-intro-2)"></path>
-        <path d="M46 58 C34 62 18 72 26 82 C34 90 44 74 46 64 Z" fill="url(#wgold-intro-2)" opacity="0.85"></path>
-      </g>
-      <g class="wr">
-        <path d="M54 44 C66 18 92 20 90 40 C88 54 70 56 54 50 Z" fill="url(#wgold-intro-2)"></path>
-        <path d="M54 58 C66 62 82 72 74 82 C66 90 56 74 54 64 Z" fill="url(#wgold-intro-2)" opacity="0.85"></path>
-      </g>
-      <ellipse cx="50" cy="54" rx="3" ry="15" fill="#C9A227"></ellipse>
-      <path d="M48 40 C44 32 40 28 36 26 M52 40 C56 32 60 28 64 26" stroke="#C9A227" stroke-width="1.6" stroke-linecap="round" fill="none"></path>
-    </svg>
-  </div>
+  <!-- Mariposas doradas de la intro (rutas de vuelo reales) -->
+  {
+    [0, 1, 2, 3, 4].map((i) => {
+      const m = [
+        { x: '10%', y: '18%', s: 24, dur: 24, delay: 0, tipo: 1 },
+        { x: '78%', y: '26%', s: 19, dur: 30, delay: -8, tipo: 2 },
+        { x: '8%', y: '66%', s: 17, dur: 27, delay: -14, tipo: 3 },
+        { x: '84%', y: '70%', s: 26, dur: 22, delay: -4, tipo: 2 },
+        { x: '30%', y: '10%', s: 15, dur: 33, delay: -19, tipo: 1 }
+      ][i];
+      return (
+        <div
+          class={`ifly f${m.tipo}`}
+          style={`left:${m.x};top:${m.y};--s:${m.s}px;--dur:${m.dur}s;--dly:${m.delay}s;`}
+          aria-hidden="true"
+        >
+          <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id={`wgold-intro-${i}`} x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#F7E7B4" />
+                <stop offset="0.5" stop-color="#E5C158" />
+                <stop offset="1" stop-color="#C9A227" />
+              </linearGradient>
+            </defs>
+            <g class="wl">
+              <path d="M46 44 C34 18 8 20 10 40 C12 54 30 56 46 50 Z" fill={`url(#wgold-intro-${i})`} />
+              <path d="M46 58 C34 62 18 72 26 82 C34 90 44 74 46 64 Z" fill={`url(#wgold-intro-${i})`} opacity="0.85" />
+            </g>
+            <g class="wr">
+              <path d="M54 44 C66 18 92 20 90 40 C88 54 70 56 54 50 Z" fill={`url(#wgold-intro-${i})`} />
+              <path d="M54 58 C66 62 82 72 74 82 C66 90 56 74 54 64 Z" fill={`url(#wgold-intro-${i})`} opacity="0.85" />
+            </g>
+            <ellipse cx="50" cy="54" rx="3" ry="15" fill="#C9A227" />
+            <path d="M48 40 C44 32 40 28 36 26 M52 40 C56 32 60 28 64 26" stroke="#C9A227" stroke-width="1.6" stroke-linecap="round" fill="none" />
+          </svg>
+        </div>
+      );
+    })
+  }
+
+  <!-- Polvo de hadas: puntos de brillo que suben y titilan -->
+  {
+    [
+      { x: '6%', y: '78%', sz: 6, del: 0, round: true },
+      { x: '14%', y: '52%', sz: 4, del: 1.1, round: true },
+      { x: '22%', y: '88%', sz: 5, del: 2.3, round: false },
+      { x: '92%', y: '74%', sz: 7, del: 0.6, round: true },
+      { x: '86%', y: '44%', sz: 4, del: 1.8, round: true },
+      { x: '94%', y: '20%', sz: 5, del: 2.9, round: false },
+      { x: '70%', y: '90%', sz: 6, del: 1.4, round: true },
+      { x: '48%', y: '94%', sz: 4, del: 2.1, round: true },
+      { x: '30%', y: '84%', sz: 5, del: 3.2, round: true },
+      { x: '4%', y: '34%', sz: 4, del: 2.6, round: false },
+      { x: '96%', y: '56%', sz: 6, del: 0.9, round: true },
+      { x: '60%', y: '8%', sz: 4, del: 1.7, round: true }
+    ].map((g) => (
+      <span
+        class={`iglint ${g.round ? '' : 'rot'}`}
+        style={`left:${g.x};top:${g.y};--sz:${g.sz}px;--del:${g.del}s;`}
+        aria-hidden="true"
+      />
+    ))
+  }
 
   <!-- Escena: sobre con sello de cera -->
   <div class="env-scene">
@@ -127,6 +147,12 @@ import { EVENTO } from '../data/evento';
 </script>
 
 <style>
+  /* Fondo: bosque encantado generado (verde esmeralda + botánico dorado) */
+  .intro-bg {
+    background:
+      linear-gradient(rgba(7, 27, 16, 0.3), rgba(7, 27, 16, 0.5)),
+      url('/img/intro-fondo.png') center / cover no-repeat #071b10;
+  }
   .env-scene {
     position: relative;
     z-index: 10;
@@ -271,15 +297,23 @@ import { EVENTO } from '../data/evento';
     opacity: 0;
   }
 
-  /* Mariposas de la intro */
+  /* Mariposas de la intro (rutas de vuelo reales) */
   .ifly {
     position: absolute;
     z-index: 30;
     width: var(--s);
     height: var(--s);
-    opacity: 0.8;
+    opacity: 0.85;
     filter: drop-shadow(0 0 6px rgba(212, 175, 55, 0.35));
     pointer-events: none;
+    animation: ifly-route var(--dur) ease-in-out infinite alternate;
+    animation-delay: var(--dly);
+  }
+  .ifly.f2 {
+    animation-name: ifly-route2;
+  }
+  .ifly.f3 {
+    animation-name: ifly-route3;
   }
   .ifly svg {
     width: 100%;
@@ -298,6 +332,24 @@ import { EVENTO } from '../data/evento';
     transform-origin: 0% 50%;
     animation: ifly-flap 0.8s ease-in-out infinite alternate;
   }
+  @keyframes ifly-route {
+    0% { transform: translate(0, 0) rotate(-8deg); }
+    30% { transform: translate(10vw, -7vh) rotate(7deg); }
+    60% { transform: translate(20vw, 6vh) rotate(-5deg); }
+    100% { transform: translate(4vw, 10vh) rotate(6deg); }
+  }
+  @keyframes ifly-route2 {
+    0% { transform: translate(0, 0) rotate(6deg); }
+    30% { transform: translate(-12vw, 8vh) rotate(-7deg); }
+    60% { transform: translate(-20vw, -6vh) rotate(5deg); }
+    100% { transform: translate(-6vw, -10vh) rotate(-6deg); }
+  }
+  @keyframes ifly-route3 {
+    0% { transform: translate(0, 0) rotate(-5deg); }
+    30% { transform: translate(9vw, -10vh) rotate(8deg); }
+    60% { transform: translate(-8vw, -14vh) rotate(-7deg); }
+    100% { transform: translate(5vw, -4vh) rotate(5deg); }
+  }
   @keyframes ifly-bob {
     from { transform: translateY(-3px) rotate(-4deg); }
     to { transform: translateY(3px) rotate(4deg); }
@@ -306,11 +358,45 @@ import { EVENTO } from '../data/evento';
     from { transform: scaleX(1); }
     to { transform: scaleX(0.35); }
   }
+
+  /* Polvo de hadas: puntos de brillo que suben titilando */
+  .iglint {
+    position: absolute;
+    z-index: 25;
+    width: var(--sz);
+    height: var(--sz);
+    border-radius: 9999px;
+    background: radial-gradient(circle at 35% 30%, #f7e7b4 0%, #e5c158 55%, rgba(201, 162, 39, 0.2) 100%);
+    box-shadow: 0 0 8px 1px rgba(229, 193, 88, 0.55);
+    opacity: 0;
+    pointer-events: none;
+    animation: iglint-rise 5s linear infinite;
+    animation-delay: var(--del);
+  }
+  .iglint.rot {
+    border-radius: 1px;
+    transform: rotate(45deg);
+  }
+  @keyframes iglint-rise {
+    0% { transform: translateY(10px) scale(0.5); opacity: 0; }
+    25% { opacity: 1; }
+    60% { opacity: 0.85; }
+    100% { transform: translateY(-52px) scale(1.05); opacity: 0; }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .ifly svg,
     .ifly .wl,
-    .ifly .wr {
+    .ifly .wr,
+    .ifly,
+    .iglint {
       animation: none;
+    }
+    .ifly {
+      opacity: 0.7;
+    }
+    .iglint {
+      opacity: 0.55;
     }
     .env-scene,
     .intro-hint,
@@ -320,4 +406,5 @@ import { EVENTO } from '../data/evento';
       transition: none;
     }
   }
+
 </style>
