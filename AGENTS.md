@@ -67,17 +67,22 @@ serif de la dirección elegida), **Inter** (cuerpo/UI).
 
 ### Flujo de 3 pantallas
 
-1. **Intro · Sobre de invitación** (`IntroSobre.astro`) — overlay full-screen:
-   marco dorado con diamantes en las esquinas, monograma `SV` en script dorado,
-   "ESTÁS INVITADO A", "Mis XV Años", botón dorado **ABRIR INVITACIÓN**.
-   Al pulsar: la solapa se abre con `rotateX` 3D, se libera el scroll
-   (`html.intro-lock`) y **arranca la música**. Bloquea scroll desde el
-   `<head>` inline y se auto-remueve; con `prefers-reduced-motion` se quita sin animación.
-2. **Invitación** (`index.astro`) — landing larga con las 8 secciones en orden:
-   Hero → CuentaRegresiva → DetallesEvento → DressCode → GaleriaCarrusel →
+1. **Intro · Sobre de invitación** (`IntroSobre.astro`) — overlay full-screen
+   con bosque encantado, mariposas y polvo dorado: sobre verde con sello de
+   cera dorado `BV`, pista "Toca el sello…" e ilustración de la princesa y el
+   sapo. Al pulsar: el sello se levanta, la solapa gira en 2D (`perspective()`
+   + `rotateX`, sin contextos 3D compartidos — poco fiables entre
+   navegadores), la solapa baja a una capa inferior y **se ve la carta crema
+   ya metida dentro del sobre** por la boca en V del frente; luego la carta
+   sube saliendo de la boca (queda apoyada, con 10px aún dentro). La música
+   arranca al pulsar; al terminar la secuencia se libera el scroll
+   (`html.intro-lock`) y se retira el overlay. Con `prefers-reduced-motion`
+   se quita sin animación.
+2. **Invitación** (`index.astro`) — landing larga con las secciones en orden:
+   Hero → CuentaRegresiva → DetallesEvento → DressCode → Bebidas →
    RSVP → Footer (+ FAB WhatsApp).
 3. **Menú** (`Header.astro`) — barra fija con hamburguesa (abre overlay con
-   INICIO · CUENTA REGRESIVA · DETALLES · DRESS CODE · GALERÍA · CONFIRMAR
+   INICIO · CUENTA REGRESIVA · DETALLES · DRESS CODE · CONFIRMAR
    ASISTENCIA), nombre dorado centrado y **toggle de música** a la derecha;
    enlace activo resaltado vía IntersectionObserver; Escape cierra.
 
@@ -85,7 +90,7 @@ serif de la dirección elegida), **Inter** (cuerpo/UI).
 
 | Animación | Dónde | Implementación |
 |---|---|---|
-| Sobre 3D que se abre | Intro | `.intro-flap` con `rotateX(180deg)` + transición; `leaving` → fade |
+| Sobre que se abre | Intro | Solapa: giro 2D de `.env-flap` (forro dorado en el punto medio); el frente tiene boca en V y deja ver la carta ya metida dentro. La carta vive dentro del sobre: z-2, delante de la solapa abierta (el script la baja a z-1 al terminar el giro) y detrás del bolsillo frontal z-3; a los 1.3s sube 1s con `--letter-rise` medido en JS y queda apoyada en la boca (10px dentro). `leaving` → fade |
 | Shimmer dorado | Nombre, monograma, RSVP | `.gold-text`: gradiente `background-clip: text` + `shimmer` keyframes |
 | Partículas doradas | Intro, Hero, RSVP | `.sparkle` (diamantes CSS) con `sparkleFloat` |
 | Reveal on scroll | Todas las secciones | `.reveal` + IntersectionObserver (script de `Base.astro`), `.in` activa |
@@ -114,11 +119,12 @@ intro se descarta sin animación.
 
 ## Assets
 
-- Fotos y audio son **placeholders**: retrato y galería se pintan con
-  gradientes CSS + icono `fa-image` (`Hero.astro`, `GaleriaCarrusel.astro`).
-- Al tener fotos reales: convertir a WebP, `loading="lazy"` fuera del Hero,
-  reemplazar los tiles de la galería por `<img>`; og-image dedicada para la
-  tarjeta de WhatsApp (`public/og-image.png`), favicons 32/192/512.
+- Fotos y audio son **placeholders**: la ilustración de la intro usa imagen
+  generada (`public/img/intro-fondo.webp`, `princesa.webp`), el resto se pinta
+  con gradientes CSS.
+- Al tener fotos reales: convertir a WebP, `loading="lazy"` fuera del Hero;
+  og-image dedicada para la tarjeta de WhatsApp (`public/og-image.png`),
+  favicons 32/192/512.
 
 ## Contenido centralizado (editar aquí, NO hardcodear textos)
 

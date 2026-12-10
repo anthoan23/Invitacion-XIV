@@ -2,8 +2,8 @@
 import { EVENTO } from '../data/evento';
 
 const tabs = [
-  { id: 'mujeres', img: '/img/icon-vestido.webp', nombre: 'Vestido', texto: EVENTO.dressCode.mujeres },
-  { id: 'hombres', img: '/img/icon-traje.webp', nombre: 'Traje', texto: EVENTO.dressCode.hombres }
+  { id: 'hombres', img: '/img/icon-traje.webp', nombre: 'Hombre', d: EVENTO.dressCode.hombres },
+  { id: 'mujeres', img: '/img/icon-vestido.webp', nombre: 'Mujer', d: EVENTO.dressCode.mujeres }
 ];
 ---
 
@@ -54,7 +54,14 @@ const tabs = [
         aria-labelledby={`tab-${t.id}`}
         class={`card-green mx-auto mt-6 max-w-md px-6 py-6 ${i === 0 ? '' : 'hidden'}`}
       >
-        <p class="font-serif text-base leading-relaxed text-crema-suave">{t.texto}</p>
+        <p>
+          <span class="block text-[10px] font-semibold tracking-[0.3em] text-gold-300">FORMAL</span>
+          <span class="mt-1 block font-serif text-base leading-relaxed text-crema-suave">{t.d.formal}</span>
+        </p>
+        <p class="mt-4">
+          <span class="block text-[10px] font-semibold tracking-[0.3em] text-gold-300">SEMIFORMAL</span>
+          <span class="mt-1 block font-serif text-base leading-relaxed text-crema-suave">{t.d.semiformal}</span>
+        </p>
       </div>
     ))
   }

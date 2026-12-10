@@ -6,7 +6,6 @@ const links = [
   { href: '#cuenta', text: 'CUENTA REGRESIVA' },
   { href: '#detalles', text: 'DETALLES' },
   { href: '#dresscode', text: 'DRESS CODE' },
-  { href: '#galeria', text: 'GALERÍA' },
   { href: '#rsvp', text: 'CONFIRMAR ASISTENCIA' }
 ];
 ---
@@ -93,7 +92,7 @@ const links = [
   });
 
   // Enlace activo por sección
-  const sections = ['inicio', 'cuenta', 'detalles', 'dresscode', 'galeria', 'rsvp']
+  const sections = ['inicio', 'cuenta', 'detalles', 'dresscode', 'rsvp']
     .map((id) => document.getElementById(id))
     .filter((el): el is HTMLElement => !!el);
   const io = new IntersectionObserver(

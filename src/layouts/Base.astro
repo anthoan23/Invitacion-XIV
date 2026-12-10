@@ -14,10 +14,7 @@ const jsonld = {
   '@type': 'Event',
   name: `${EVENTO.titulo} de ${EVENTO.nombre}`,
   startDate: EVENTO.fecha,
-  location: [
-    { '@type': 'Place', name: EVENTO.ceremonia.nombre },
-    { '@type': 'Place', name: EVENTO.recepcion.nombre }
-  ],
+  location: { '@type': 'Place', name: EVENTO.recepcion.nombre },
   description
 };
 ---

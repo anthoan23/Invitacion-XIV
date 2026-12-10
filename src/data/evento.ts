@@ -13,23 +13,30 @@ export const EVENTO = {
   fechaLarga: 'MARTES · 29 DE DICIEMBRE · 2026 · 8:00 PM',
   /** Fecha límite para confirmar (placeholder — por confirmar) */
   rsvpLimite: '26 de diciembre',
-  /** Descripciones del código de vestimenta (por sección de invitado) */
+  /** Descripciones del código de vestimenta (por invitado: formal / semiformal) */
   dressCode: {
-    etiqueta: 'FORMAL · ETIQUETA',
-    mujeres:
-      'Vestido largo o midi de gala, con tacones o sandalias elegantes. Evita el verde — es el color de la quinceañera — y los estampados muy llamativos.',
-    hombres:
-      'Traje formal con corbata o esmoquin, camisa de vestir y zapatos de vestir. Evita el verde — es el color de la quinceañera — y la vestimenta deportiva.'
-  },
-  ceremonia: {
-    nombre: 'Iglesia San José',
-    hora: '8:00 PM',
-    maps: 'https://maps.google.com/?q=Iglesia+San+Jos%C3%A9+Barquisimeto'
+    etiqueta: 'FORMAL · SEMIFORMAL',
+    hombres: {
+      formal: 'Traje, camisa, pantalón y zapatos de vestir.',
+      semiformal: 'Camisa, pantalón de vestir y zapatos deportivos.'
+    },
+    mujeres: {
+      formal: 'Traje sastre o vestido de cóctel, tacones y accesorios discretos.',
+      semiformal: 'Blusa con falda o pantalón de vestir, calzado elegante y accesorios sencillos.'
+    }
   },
   recepcion: {
-    nombre: 'Salón Los Álamos',
+    nombre: 'Posada El Gavilán',
     hora: '8:00 PM',
-    maps: 'https://maps.google.com/?q=Sal%C3%B3n+Los+%C3%81lamos+Barquisimeto'
+    maps: 'https://maps.app.goo.gl/STKfakkqTRVBKFvt7',
+    /** Mapa incrustado (embed de Google Maps sin API key, con el pin exacto) */
+    embed: 'https://maps.google.com/maps?q=Posada%20El%20Gavil%C3%A1n&ll=10.1744354,-69.3183831&z=16&output=embed&hl=es'
+  },
+  /** Bebidas: aclaración para los invitados */
+  bebidas: {
+    titulo: 'LAS BEBIDAS',
+    propia: 'Las bebidas corren por cuenta de cada invitado.',
+    venta: 'En el lugar estará abierta la venta de cervezas.'
   },
   /** WhatsApp de contacto (placeholder) */
   whatsapp: '584120000000',

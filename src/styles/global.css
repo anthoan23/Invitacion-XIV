@@ -131,50 +131,10 @@ body {
   100% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0); }
 }
 
-/* ===== Intro: sobre que se abre ===== */
-#intro .intro-flap {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(170deg, #123a26 0%, #0b2818 55%, #071b10 100%);
-  transform-origin: top center;
-  transition: transform 0.9s cubic-bezier(0.7, 0, 0.3, 1), opacity 0.9s ease;
-  z-index: 2;
-}
-#intro.opening .intro-flap {
-  transform: rotateX(180deg);
-  opacity: 0;
-}
-#intro.opening .intro-content {
-  opacity: 0;
-  transform: scale(0.96);
-  transition: opacity 0.5s ease, transform 0.5s ease;
-}
+/* ===== Intro: desvanecido final (la secuencia del sobre vive en IntroSobre.astro) ===== */
 #intro.leaving {
   opacity: 0;
   transition: opacity 0.6s ease;
-}
-
-/* ===== Galería: marquee ===== */
-.marquee-track {
-  display: flex;
-  gap: 0.75rem;
-  width: max-content;
-  animation: marquee 32s linear infinite;
-}
-.marquee-track.rev {
-  animation-direction: reverse;
-  opacity: 0.85;
-}
-.marquee-hover:hover .marquee-track {
-  animation-play-state: paused;
-}
-@keyframes marquee {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
-}
-.marquee-mask {
-  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
 }
 
 /* ===== Accesibilidad: reduced motion ===== */
@@ -182,7 +142,5 @@ body {
   html { scroll-behavior: auto; }
   .gold-text { animation: none; }
   .sparkle, .scroll-chev, .fab-pulse { animation: none; }
-  .marquee-track { animation: none; }
   .reveal { opacity: 1; transform: none; transition: none; }
-  #intro .intro-flap { transition: opacity 0.3s ease; }
 }

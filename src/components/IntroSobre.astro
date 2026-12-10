@@ -75,11 +75,16 @@ import { EVENTO } from '../data/evento';
 
   <!-- Escena: sobre con sello de cera -->
   <div class="env-scene">
+    <!-- Sombra en el suelo: ancla el sobre al espacio -->
+    <span class="env-shadow" aria-hidden="true"></span>
+
     <button id="btn-abrir" type="button" class="env" aria-label="Abrir invitación">
       <!-- Cuerpo del sobre -->
       <span class="env-body" aria-hidden="true"></span>
 
-      <!-- Carta dentro del sobre (asciende al abrir) -->
+      <!-- Carta: sale de la boca del sobre. Va DELANTE de la solapa abierta
+           (el script la baja a z-1) y DETRÁS del bolsillo frontal (z-3),
+           así su parte baja queda dentro del sobre mientras asciende. -->
       <span class="env-letter" aria-hidden="true">
         <span class="font-script text-5xl leading-none" style="background: linear-gradient(100deg, #c9a227, #e5c158 45%, #c9a227); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;">{EVENTO.iniciales}</span>
         <span class="mt-1 font-serif text-[11px] tracking-[0.35em] text-bosque-800">{EVENTO.titulo.toUpperCase()}</span>
@@ -87,19 +92,46 @@ import { EVENTO } from '../data/evento';
         <span class="mt-2 font-script text-xl text-bosque-800">{EVENTO.nombre}</span>
       </span>
 
-      <!-- Frente del sobre (bolsillo): oculta la carta, deja ver solo la V al abrir -->
-      <span class="env-pocket" aria-hidden="true"></span>
+      <!-- Frente del sobre (bolsillo con pliegues): boca en V al abrir -->
+      <span class="env-pocket" aria-hidden="true">
+        <svg viewBox="0 0 100 70" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="envpk" x1="0" y1="0" x2="0.3" y2="1">
+              <stop offset="0" stop-color="#175030"></stop>
+              <stop offset="0.55" stop-color="#103623"></stop>
+              <stop offset="1" stop-color="#0b2818"></stop>
+            </linearGradient>
+          </defs>
+          <!-- Frente con boca en V: al abrirse la solapa deja ver la carta
+               que ya está metida en el sobre; luego cubre su parte baja
+               mientras la carta sale. -->
+          <polygon points="0,0 50,39.2 100,0 100,70 0,70" fill="url(#envpk)"></polygon>
+          <!-- Pliegues diagonales (luz/sombra de papel doblado) -->
+          <line x1="0" y1="70" x2="50" y2="39.2" stroke="rgba(0,0,0,0.38)" stroke-width="0.9"></line>
+          <line x1="1.5" y1="68.6" x2="50" y2="38.2" stroke="rgba(247,231,180,0.09)" stroke-width="0.6"></line>
+          <line x1="100" y1="70" x2="50" y2="39.2" stroke="rgba(0,0,0,0.38)" stroke-width="0.9"></line>
+          <line x1="98.5" y1="68.6" x2="50" y2="38.2" stroke="rgba(247,231,180,0.09)" stroke-width="0.6"></line>
+          <!-- Bordes de la boca (se iluminan al abrir) -->
+          <line x1="0" y1="0" x2="50" y2="39.2" stroke="rgba(247,231,180,0.16)" stroke-width="0.7"></line>
+          <line x1="100" y1="0" x2="50" y2="39.2" stroke="rgba(247,231,180,0.16)" stroke-width="0.7"></line>
+        </svg>
+        <!-- Sombra que la solapa proyecta sobre el bolsillo (se disuelve al abrir) -->
+        <span class="env-flapshadow"></span>
+      </span>
 
       <!-- Solapa (3D: frente verde + forro dorado) -->
       <span class="env-flap" aria-hidden="true">
         <svg class="ff" viewBox="0 0 100 72" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
           <defs>
-            <linearGradient id="envfg" x1="0" y1="0" x2="0.4" y2="1">
-              <stop offset="0" stop-color="#164a2e"></stop>
-              <stop offset="1" stop-color="#0f3322"></stop>
+            <linearGradient id="envfg" x1="0" y1="0" x2="0.35" y2="1">
+              <stop offset="0" stop-color="#1c5c39"></stop>
+              <stop offset="0.45" stop-color="#14422a"></stop>
+              <stop offset="1" stop-color="#0c2c1c"></stop>
             </linearGradient>
           </defs>
           <polygon points="0,0 100,0 50,70" fill="url(#envfg)" stroke="#D4AF37" stroke-width="0.9" stroke-linejoin="round"></polygon>
+          <!-- Luz del pliegue superior (el doblez atrapa la luz) -->
+          <rect x="0" y="0" width="100" height="1.4" fill="rgba(247,231,180,0.14)"></rect>
         </svg>
         <svg class="fb" viewBox="0 0 100 72" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
           <defs>
@@ -107,8 +139,13 @@ import { EVENTO } from '../data/evento';
               <stop offset="0" stop-color="#F7E7B4"></stop>
               <stop offset="1" stop-color="#D4AF37"></stop>
             </linearGradient>
+            <!-- Forro de lujo: retícula dorada en el interior de la solapa -->
+            <pattern id="envlin" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+              <path d="M0 0H7M0 0V7" stroke="rgba(122,94,18,0.3)" stroke-width="0.8" fill="none"></path>
+            </pattern>
           </defs>
           <polygon points="0,0 100,0 50,70" fill="url(#envbg)" stroke="#B8860B" stroke-width="0.9" stroke-linejoin="round"></polygon>
+          <polygon points="0,0 100,0 50,70" fill="url(#envlin)" opacity="0.55"></polygon>
         </svg>
       </span>
 
@@ -116,6 +153,9 @@ import { EVENTO } from '../data/evento';
       <span class="env-seal" aria-hidden="true">
         <span class="font-script text-2xl leading-none">{EVENTO.iniciales}</span>
       </span>
+
+      <!-- Grano de papel -->
+      <span class="env-noise" aria-hidden="true"></span>
     </button>
   </div>
 
@@ -141,24 +181,53 @@ import { EVENTO } from '../data/evento';
   const btn = document.getElementById('btn-abrir');
   const music = document.getElementById('xv-music') as HTMLAudioElement | null;
   const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let abriendo = false;
 
   function abrir() {
-    if (!intro) return;
-    document.documentElement.classList.remove('intro-lock');
+    if (!intro || abriendo) return;
+    abriendo = true;
+
+    // Cuánto debe subir la carta para salir del sobre: su borde inferior
+    // queda 10px dentro de la boca, así parece sostenida por el bolsillo
+    // en vez de flotar sobre él.
+    const carta = document.querySelector('.env-letter') as HTMLElement | null;
+    const sobre = document.querySelector('.env') as HTMLElement | null;
+    if (carta && sobre) {
+      const c = carta.getBoundingClientRect();
+      const s = sobre.getBoundingClientRect();
+      const subida = Math.max(0, c.bottom - s.top - 10);
+      carta.style.setProperty('--letter-rise', `-${subida.toFixed(1)}px`);
+    }
+
     if (music) {
       music.volume = 0.65; // volumen agradable para música de fondo
       music.currentTime = 0; // siempre desde el principio de la canción
       music.play().catch(() => {/* el usuario podría necesitar otra interacción; el toggle del header permite reanudar */});
     }
     window.dispatchEvent(new CustomEvent('xv:opened'));
+
+    // Sin animaciones: la invitación aparece de inmediato
     if (reduced) {
+      document.documentElement.classList.remove('intro-lock');
       intro.remove();
       return;
     }
-    // Secuencia: sello se levanta -> solapa 3D -> carta asciende -> desvanecer
+
+    // Secuencia encadenada:
+    // 0.25s → la solapa gira (0.7s)
+    // 0.90s → giro casi terminado: la solapa baja a z-1 y se ve la carta
+    //          ya metida dentro del sobre
+    // 1.30s → la carta empieza a salir de la boca del sobre (1s)
+    // 2.30s → carta fuera (con 10px aún dentro)
+    // 3.60s → fundido final de la intro (0.6s)
+    // 4.25s → se retira el overlay y se libera el scroll
     intro.classList.add('opening');
-    window.setTimeout(() => intro.classList.add('leaving'), 2000);
-    window.setTimeout(() => intro.remove(), 2700);
+    window.setTimeout(() => intro.classList.add('flap-open'), 900);
+    window.setTimeout(() => intro.classList.add('leaving'), 3600);
+    window.setTimeout(() => {
+      document.documentElement.classList.remove('intro-lock');
+      intro.remove();
+    }, 4250);
   }
 
   btn?.addEventListener('click', abrir);
@@ -174,12 +243,12 @@ import { EVENTO } from '../data/evento';
   .env-scene {
     position: relative;
     z-index: 10;
-    perspective: 900px;
-    transition: opacity 0.55s ease 1.85s;
   }
-  #intro.opening .env-scene {
-    opacity: 0;
-  }
+  /* La solapa gira en 2D (perspective() + rotateX propios, sin preserve-3d):
+     los contextos 3D compartidos entre capas aplanadas no son fiables entre
+     navegadores. Todo el sobre se apila en 2D con z-index, que es
+     determinista. Cerrado, el sobre está quieto: el lujo lo dan la textura,
+     los pliegues y las sombras. */
   .env {
     position: relative;
     display: block;
@@ -188,9 +257,12 @@ import { EVENTO } from '../data/evento';
     padding: 0;
     border: none;
     background: transparent;
+    overflow: visible;
     cursor: pointer;
-    transform-style: preserve-3d;
     -webkit-tap-highlight-color: transparent;
+  }
+  .env:hover .env-seal {
+    filter: brightness(1.07) saturate(1.06);
   }
   .env:focus-visible {
     outline: 2px solid #f1d07b;
@@ -208,43 +280,89 @@ import { EVENTO } from '../data/evento';
     border: 1px solid rgba(212, 175, 55, 0.55);
     box-shadow:
       0 26px 50px -22px rgba(0, 0, 0, 0.65),
-      inset 0 0 0 4px rgba(212, 175, 55, 0.07);
+      inset 0 0 0 4px rgba(212, 175, 55, 0.07),
+      inset 0 1px 1px rgba(255, 246, 214, 0.22),
+      inset 0 -1px 2px rgba(0, 0, 0, 0.45);
   }
 
-  /* Carta interior */
+  /* Carta que sale de la boca del sobre.
+     Capas dentro del sobre: cuerpo z-1 < carta z-2 < bolsillo z-3.
+     La solapa arranca en z-3 (sobre el bolsillo, cerrada) y el script la
+     baja a z-1 a los 0.95s, cuando ya giró: la carta queda delante de la
+     solapa abierta y detrás del bolsillo frontal. Su parte de abajo se
+     oculta tras el bolsillo mientras asciende, como una carta real. */
   .env-letter {
     position: absolute;
-    left: 6%;
-    right: 6%;
-    top: 9%;
-    bottom: 9%;
+    left: 50%;
+    bottom: 5%;
     z-index: 2;
+    width: 82%;
+    padding: 1.25rem 1rem;
     display: flex;
     flex-direction: column;
     align-items: center;
-    justify-content: center;
-    border-radius: 8px;
+    border-radius: 9px;
     background: linear-gradient(160deg, #fdfdf9 0%, #f3efe2 100%);
     border: 1px solid rgba(201, 162, 39, 0.5);
-    box-shadow: 0 12px 26px -14px rgba(0, 0, 0, 0.55);
-    transform: translateY(4%);
-    transition: transform 0.85s cubic-bezier(0.2, 0.7, 0.3, 1) 0.85s;
+    box-shadow: 0 18px 40px -18px rgba(0, 0, 0, 0.6);
+    transform: translate(-50%, 0);
+    /* La transición vive en el estado base para que el retardo se respete
+       desde el primer frame: la solapa se abre, se ve la carta asomada
+       dentro del sobre y recién a los 1.3s empieza a salir. */
+    transition: transform 1s cubic-bezier(0.22, 0.75, 0.25, 1) 1.3s;
+    pointer-events: none;
+  }
+  /* Canto dorado (foil) en el borde superior de la carta */
+  .env-letter::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    border-radius: 9px 9px 0 0;
+    background: linear-gradient(90deg, #b8860b 0%, #f1d07b 28%, #fff3cf 50%, #e5c158 72%, #b8860b 100%);
+    opacity: 0.9;
   }
   #intro.opening .env-letter {
-    transform: translateY(-82%);
+    /* --letter-rise lo calcula el script midiendo el sobre y la carta.
+       Fallback: 190px para un sobre de 300px de ancho. */
+    transform: translate(-50%, var(--letter-rise, -190px));
   }
 
-  /* Bolsillo frontal: cubre la carta salvo la V central (la tapa la solapa) */
+  /* Bolsillo frontal sólido con pliegues visibles: cubre la carta */
   .env-pocket {
     position: absolute;
     inset: 1px;
     z-index: 3;
-    border-radius: 10px;
-    background: linear-gradient(165deg, #164a2e 0%, #0f3322 55%, #0b2818 100%);
-    clip-path: polygon(0 0, 0 100%, 100% 100%, 100% 0, 50% 56%);
+    border-radius: 9px;
+    overflow: hidden;
+  }
+  .env-pocket svg {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  /* Sombra que la solapa proyecta sobre el bolsillo (se disuelve al abrir) */
+  .env-flapshadow {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 55% 42% at 50% 10%, rgba(0, 0, 0, 0.5) 0%, rgba(0, 0, 0, 0.16) 55%, transparent 78%);
+    filter: blur(5px);
+    transition: opacity 0.5s ease 0.35s;
+  }
+  #intro.opening .env-flapshadow {
+    opacity: 0;
   }
 
   /* Solapa 3D */
+  /* Giro de la solapa en 2D: perspective() + rotateX propios, SIN
+     preserve-3d ni backface-visibility. Los contextos 3D compartidos se
+     comportan distinto en cada navegador (capas que se escapan, carta que se
+     pinta encima del bolsillo). En el punto medio del giro —solapa al filo,
+     invisible— se intercambia la cara frontal por el forro dorado. */
   .env-flap {
     position: absolute;
     left: -1px;
@@ -252,25 +370,36 @@ import { EVENTO } from '../data/evento';
     top: -1px;
     height: 58%;
     z-index: 3;
-    transform-style: preserve-3d;
+    transform: perspective(900px);
     transform-origin: top center;
-    transition:
-      transform 0.7s cubic-bezier(0.6, 0.05, 0.3, 1) 0.25s,
-      opacity 0.3s ease 0.85s;
+    transition: transform 0.7s cubic-bezier(0.6, 0.05, 0.3, 1) 0.25s;
   }
   #intro.opening .env-flap {
-    transform: rotateX(180deg);
-    opacity: 0;
+    transform: perspective(900px) rotateX(180deg);
+  }
+  /* El script agrega .flap-open a los 0.95s (giro terminado): recién ahí la
+     solapa baja a z-1 para que la carta pase por delante. Nunca se cambia
+     antes porque durante el primer tramo del giro debe verse sobre el
+     bolsillo (el sobre cerrado). */
+  #intro.flap-open .env-flap {
+    z-index: 1;
   }
   .env-flap svg {
     position: absolute;
     inset: 0;
     width: 100%;
     height: 100%;
-    backface-visibility: hidden;
   }
+  /* Forro dorado: aparece justo cuando la solapa pasa por el filo
+     (punto medio del giro, ~0.57s con la curva del giro). Sin rotación
+     propia: al girar la solapa 180°, el forro queda con la base en el
+     pliegue y la punta hacia arriba, como un sobre real abierto. */
   .env-flap .fb {
-    transform: rotateX(180deg);
+    opacity: 0;
+    transition: opacity 0s linear 0.57s;
+  }
+  #intro.opening .env-flap .fb {
+    opacity: 1;
   }
 
   /* Sello de cera dorado */
@@ -294,7 +423,7 @@ import { EVENTO } from '../data/evento';
       0 7px 16px -6px rgba(0, 0, 0, 0.6);
     color: #7a5e12;
     text-shadow: 0 1px 0 rgba(255, 240, 200, 0.6), 0 -1px 1px rgba(90, 66, 6, 0.35);
-    transition: transform 0.35s ease 0.15s, opacity 0.35s ease 0.55s;
+    transition: transform 0.35s ease 0.15s, opacity 0.35s ease 0.55s, filter 0.3s ease;
   }
   .env-seal::after {
     content: '';
@@ -303,9 +432,50 @@ import { EVENTO } from '../data/evento';
     border-radius: inherit;
     border: 1.5px dashed rgba(110, 82, 8, 0.35);
   }
+  /* Brillo especular de la cera */
+  .env-seal::before {
+    content: '';
+    position: absolute;
+    left: 15%;
+    top: 11%;
+    width: 44%;
+    height: 32%;
+    border-radius: 50%;
+    background: radial-gradient(ellipse at center, rgba(255, 252, 240, 0.7) 0%, rgba(255, 252, 240, 0) 70%);
+    filter: blur(1px);
+    transform: rotate(-18deg);
+  }
   #intro.opening .env-seal {
     transform: translateY(-16px) rotate(-10deg) scale(1.1);
     opacity: 0;
+  }
+
+  /* Sombra en el suelo: ancla el sobre al espacio */
+  .env-shadow {
+    position: absolute;
+    left: 50%;
+    bottom: -18px;
+    width: 76%;
+    height: 20px;
+    transform: translateX(-50%);
+    background: radial-gradient(ellipse 50% 50% at 50% 50%, rgba(0, 0, 0, 0.55) 0%, transparent 72%);
+    filter: blur(5px);
+    transition: opacity 0.5s ease 1.4s;
+  }
+  #intro.opening .env-shadow {
+    opacity: 0;
+  }
+
+  /* Grano de papel sobre todo el sobre */
+  .env-noise {
+    position: absolute;
+    inset: 0;
+    z-index: 6;
+    border-radius: 10px;
+    pointer-events: none;
+    opacity: 0.08;
+    background-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='140'%20height='140'%3E%3Cfilter%20id='n'%3E%3CfeTurbulence%20type='fractalNoise'%20baseFrequency='0.85'%20numOctaves='2'%20stitchTiles='stitch'/%3E%3CfeColorMatrix%20type='saturate'%20values='0'/%3E%3C/filter%3E%3Crect%20width='140'%20height='140'%20filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size: 140px 140px;
   }
 
   .intro-hint {
@@ -328,10 +498,6 @@ import { EVENTO } from '../data/evento';
     opacity: 0.95;
     pointer-events: none;
     filter: drop-shadow(0 0 22px rgba(212, 175, 55, 0.18));
-    transition: opacity 0.5s ease 1.9s;
-  }
-  #intro.opening .cuento {
-    opacity: 0;
   }
 
   /* Luz dorada detrás de la ilustración */
@@ -352,10 +518,6 @@ import { EVENTO } from '../data/evento';
     filter: blur(4px);
     pointer-events: none;
     animation: cuento-glow-pulse 7s ease-in-out infinite alternate;
-    transition: opacity 0.5s ease 1.9s;
-  }
-  #intro.opening .cuento-glow {
-    opacity: 0;
   }
   @keyframes cuento-glow-pulse {
     from { opacity: 0.75; transform: translateX(-50%) scale(0.98); }
@@ -468,7 +630,10 @@ import { EVENTO } from '../data/evento';
     .intro-hint,
     .env-letter,
     .env-flap,
-    .env-seal {
+    .env-flap svg,
+    .env-seal,
+    .env-flapshadow,
+    .env-shadow {
       transition: none;
     }
   }
