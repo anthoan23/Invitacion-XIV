@@ -86,7 +86,7 @@ import { EVENTO } from '../data/evento';
            (el script la baja a z-1) y DETRÁS del bolsillo frontal (z-3),
            así su parte baja queda dentro del sobre mientras asciende. -->
       <span class="env-letter" aria-hidden="true">
-        <span class="font-script text-5xl leading-none" style="background: linear-gradient(100deg, #c9a227, #e5c158 45%, #c9a227); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;">{EVENTO.iniciales}</span>
+        <span class="env-bv font-script text-5xl leading-none" style="background: linear-gradient(100deg, #c9a227, #e5c158 45%, #c9a227); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;">{EVENTO.iniciales}</span>
         <span class="mt-1 font-serif text-[11px] tracking-[0.35em] text-bosque-800">{EVENTO.titulo.toUpperCase()}</span>
         <span class="mt-2 block h-px w-10 bg-gold-500/70"></span>
         <span class="mt-2 font-script text-xl text-bosque-800">{EVENTO.nombre}</span>
@@ -311,6 +311,14 @@ import { EVENTO } from '../data/evento';
        dentro del sobre y recién a los 1.3s empieza a salir. */
     transition: transform 1s cubic-bezier(0.22, 0.75, 0.25, 1) 1.3s;
     pointer-events: none;
+  }
+  /* Great Vibes desborda su caja con leading-none: los florones de la B y la V
+     quedan 6px por encima. Con background-clip:text solo se pinta el degradado
+     dentro de la caja, así que esas puntas se veían cortadas. El padding
+     agranda el área del degradado y el margen negativo conserva el layout. */
+  .env-bv {
+    padding: 0.16em 0.08em;
+    margin: -0.16em 0;
   }
   /* Canto dorado (foil) en el borde superior de la carta */
   .env-letter::before {

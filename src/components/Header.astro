@@ -23,7 +23,7 @@ const links = [
     >
       <i class="fa-solid fa-bars" aria-hidden="true"></i>
     </button>
-    <a href="#inicio" class="font-script text-2xl leading-none gold-text">{EVENTO.nombre}</a>
+    <a href="#inicio" class="brand font-script text-2xl leading-none gold-text">{EVENTO.nombre}</a>
     <button
       id="btn-music"
       type="button"
@@ -126,3 +126,13 @@ const links = [
     musicBtn?.setAttribute('aria-pressed', 'true');
   });
 </script>
+
+<style>
+  /* Great Vibes desborda su caja con leading-none: background-clip:text
+     recortaba los florones de la B y la V. El padding agranda el área del
+     degradado y el margen negativo conserva el alto de la barra. */
+  .brand {
+    padding: 0.2em 0.08em;
+    margin: -0.2em -0.08em;
+  }
+</style>
