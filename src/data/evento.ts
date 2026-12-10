@@ -38,18 +38,17 @@ export const EVENTO = {
     propia: 'Las bebidas corren por cuenta de cada invitado.',
     venta: 'En el lugar estará abierta la venta de cervezas.'
   },
-  /** Regalos: el regalo no es obligatorio; datos para transferencia o pago móvil */
+  /** Regalos: datos para transferencia o pago móvil */
   regalos: {
     titulo: 'REGALOS',
     mensaje: 'Tu presencia es mi mejor regalo, pero si deseas obsequiarme algo, lo recibiré con mucho cariño.',
-    nota: 'El regalo no es obligatorio para asistir.',
     monetario: 'Si es monetario, en bolívares, puedes hacerlo con estos datos:',
     banco: 'Banco de Venezuela',
-    cedula: 'V-00.000.000',
-    celular: '0412-000-0000'
+    cedula: 'V-12.703.537',
+    celular: '0414-500-9225'
   },
   /** Teléfono de contacto (placeholder) */
-  telefonoVisible: '+58 412-000-00-00',
-  familia: 'la familia de Barbara',
+  telefonoVisible: '+58 414-500-9225',
+  familia: 'La familia de Barbara',
   credito: 'Anthoan Gonzalez'
 } as const;
