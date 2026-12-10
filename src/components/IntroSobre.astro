@@ -293,10 +293,15 @@ import { EVENTO } from '../data/evento';
      oculta tras el bolsillo mientras asciende, como una carta real. */
   .env-letter {
     position: absolute;
-    left: 50%;
+    left: 0;
+    right: 0;
     bottom: 5%;
     z-index: 2;
     width: 82%;
+    /* Centrado con márgenes automáticos (no con translateX(-50%)): Safari
+       calcula mal los transforms con porcentaje al animar, y la carta se
+       veía corrida hacia un lado hasta que terminaba la transición. */
+    margin-inline: auto;
     padding: 1.25rem 1rem;
     display: flex;
     flex-direction: column;
@@ -305,7 +310,7 @@ import { EVENTO } from '../data/evento';
     background: linear-gradient(160deg, #fdfdf9 0%, #f3efe2 100%);
     border: 1px solid rgba(201, 162, 39, 0.5);
     box-shadow: 0 18px 40px -18px rgba(0, 0, 0, 0.6);
-    transform: translate(-50%, 0);
+    transform: translateY(0);
     /* La transición vive en el estado base para que el retardo se respete
        desde el primer frame: la solapa se abre, se ve la carta asomada
        dentro del sobre y recién a los 1.3s empieza a salir. */
@@ -334,8 +339,9 @@ import { EVENTO } from '../data/evento';
   }
   #intro.opening .env-letter {
     /* --letter-rise lo calcula el script midiendo el sobre y la carta.
-       Fallback: 190px para un sobre de 300px de ancho. */
-    transform: translate(-50%, var(--letter-rise, -190px));
+       Fallback: 190px para un sobre de 300px de ancho. Solo se anima Y:
+       el centrado horizontal ya no depende del transform. */
+    transform: translateY(var(--letter-rise, -190px));
   }
 
   /* Bolsillo frontal sólido con pliegues visibles: cubre la carta */
