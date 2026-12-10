@@ -1,9 +1,10 @@
 # Invitación XV Años — Documentación técnica
 
 Sitio Astro en español (una sola página) para una invitación digital de XV años.
-Sin backend: contenido estático, confirmación de asistencia (RSVP) vía WhatsApp
-y enlaces de ubicación (Google Maps). Diseño mobile-first: la invitación se
-comparte por WhatsApp y se abre casi siempre en el celular.
+Sin backend: contenido estático, sección de confirmación de asistencia
+(informativa, sin botón de envío) y enlaces de ubicación (Google Maps).
+Diseño mobile-first: la invitación se comparte por WhatsApp y se abre casi
+siempre en el celular.
 
 Wireframes y decisiones originales: [`docs/wireframes.md`](docs/wireframes.md).
 
@@ -80,9 +81,9 @@ serif de la dirección elegida), **Inter** (cuerpo/UI).
    se quita sin animación.
 2. **Invitación** (`index.astro`) — landing larga con las secciones en orden:
    Hero → CuentaRegresiva → DetallesEvento → DressCode → Bebidas →
-   RSVP → Footer (+ FAB WhatsApp).
+   Regalos → RSVP → Footer.
 3. **Menú** (`Header.astro`) — barra fija con hamburguesa (abre overlay con
-   INICIO · CUENTA REGRESIVA · DETALLES · DRESS CODE · CONFIRMAR
+   INICIO · CUENTA REGRESIVA · DETALLES · DRESS CODE · REGALOS · CONFIRMAR
    ASISTENCIA), nombre dorado centrado y **toggle de música** a la derecha;
    enlace activo resaltado vía IntersectionObserver; Escape cierra.
 
@@ -97,12 +98,10 @@ serif de la dirección elegida), **Inter** (cuerpo/UI).
 | Stagger en tarjetas | Detalles | `transition-delay` escalonado por índice |
 | Flip de números | Cuenta regresiva | `.flip-num` (`rotateX`) al cambiar el valor; `setInterval` 1s |
 | Parallax suave | Foto del Hero | `translateY(scrollY*0.08)` en `scroll` passive |
-| Marquee infinito | Galería | `.marquee-track` (`translateX(-50%)`, 2 filas, una en reversa), pausa al hover, máscara de fade lateral |
-| Pulso dorado | FAB WhatsApp | `.fab-pulse` (`box-shadow` keyframes) |
 | Bounce | Chevron de scroll | `.scroll-chev` |
 
 Todo respeta `prefers-reduced-motion: reduce` (bloque `@media` en
-`global.css`): sin shimmer/sparkles/marquee/parallax, reveal estático y la
+`global.css`): sin shimmer/sparkles/parallax, reveal estático y la
 intro se descarta sin animación.
 
 ## Música de fondo
@@ -128,10 +127,10 @@ intro se descarta sin animación.
 
 ## Contenido centralizado (editar aquí, NO hardcodear textos)
 
-- `src/data/evento.ts` — `EVENTO` (nombre `Sofía Valentina` placeholder, fecha
-  ISO `2027-07-25T18:00:00-04:00`, ceremonia/recepción con links a Maps,
-  WhatsApp `584120000000` placeholder, redes, familia, crédito `Gocolin`),
-  `whatsappUrl(message)` y `RSVP_MSG`.
+- `src/data/evento.ts` — `EVENTO` (nombre `Barbara Valentina`, fecha ISO
+  `2026-12-29T20:00:00-04:00`, recepción con link a Maps y mapa incrustado,
+  dress code formal/semiformal por invitado, bebidas, regalos con datos
+  bancarios placeholder, teléfono, familia y crédito `Anthoan Gonzalez`).
 - Reemplazar placeholders por datos reales cuando el cliente los entregue.
 - Componentes del orden de la página: `src/pages/index.astro`.
 

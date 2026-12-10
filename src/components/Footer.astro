@@ -12,22 +12,6 @@ import { EVENTO } from '../data/evento';
   <p class="reveal mt-8 font-serif text-sm italic text-crema/70">Con amor,</p>
   <p class="reveal font-serif text-xl text-crema">{EVENTO.familia}</p>
 
-  <nav class="reveal mt-8 flex items-center justify-center gap-5" aria-label="Contacto y redes">
-    {
-      EVENTO.redes.map((r) => (
-        <a
-          href={r.url}
-          target={r.url.startsWith('#') ? undefined : '_blank'}
-          rel="noopener"
-          class="flex h-11 w-11 items-center justify-center rounded-full border border-gold-500/60 text-gold-300 transition hover:bg-gold-500 hover:text-bosque-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-300"
-          aria-label={r.nombre}
-        >
-          <i class={r.icono} aria-hidden="true" />
-        </a>
-      ))
-    }
-  </nav>
-
   <p class="reveal mt-10 text-[11px] tracking-widest text-crema/50">© 2027 · XV {EVENTO.nombre}</p>
   <p class="reveal mt-1 text-[10px] tracking-widest text-crema/35">Hecho con <i class="fa-solid fa-heart text-gold-500/70" aria-hidden="true"></i> · {EVENTO.credito}</p>
 </footer>

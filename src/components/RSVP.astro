@@ -1,5 +1,5 @@
 ---
-import { EVENTO, RSVP_MSG, whatsappUrl } from '../data/evento';
+import { EVENTO } from '../data/evento';
 ---
 
 <section id="rsvp" class="relative overflow-hidden px-6 py-20 text-center">
@@ -10,18 +10,5 @@ import { EVENTO, RSVP_MSG, whatsappUrl } from '../data/evento';
     <h2 class="font-script text-5xl leading-tight gold-text sm:text-6xl">¿Contamos contigo?</h2>
     <p class="mt-5 font-serif text-lg text-crema">Confirma tu asistencia</p>
     <p class="mt-1 text-sm text-crema/70">antes del {EVENTO.rsvpLimite}</p>
-  </div>
-
-  <div class="reveal mt-10" style="transition-delay: 120ms">
-    <a
-      href={whatsappUrl(RSVP_MSG)}
-      target="_blank"
-      rel="noopener"
-      class="inline-flex items-center gap-3 rounded-full bg-gold-500 px-8 py-4 text-sm font-semibold tracking-[0.15em] text-bosque-900 shadow-xl shadow-gold-500/25 transition hover:bg-gold-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-300"
-    >
-      <i class="fa-brands fa-whatsapp text-lg" aria-hidden="true"></i>
-      CONFIRMAR POR WHATSAPP
-    </a>
-    <p class="mt-4 text-xs text-crema/60">Abre WhatsApp con tu mensaje prellenado</p>
   </div>
 </section>

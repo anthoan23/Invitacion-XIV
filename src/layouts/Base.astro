@@ -8,7 +8,7 @@ interface Props {
   description?: string;
 }
 
-const { title = `${EVENTO.nombre} — ${EVENTO.titulo}`, description = `Te invito a celebrar mis XV años. ${EVENTO.fechaLarga}. Confirma tu asistencia por WhatsApp.` } = Astro.props;
+const { title = `${EVENTO.nombre} — ${EVENTO.titulo}`, description = `Te invito a celebrar mis XV años. ${EVENTO.fechaLarga}.` } = Astro.props;
 const jsonld = {
   '@context': 'https://schema.org',
   '@type': 'Event',

@@ -6,6 +6,7 @@ const links = [
   { href: '#cuenta', text: 'CUENTA REGRESIVA' },
   { href: '#detalles', text: 'DETALLES' },
   { href: '#dresscode', text: 'DRESS CODE' },
+  { href: '#regalos', text: 'REGALOS' },
   { href: '#rsvp', text: 'CONFIRMAR ASISTENCIA' }
 ];
 ---
@@ -57,12 +58,6 @@ const links = [
     }
     <div class="mt-8 flex flex-col items-center gap-4">
       <span class="h-px w-20 bg-gold-500/70" aria-hidden="true"></span>
-      <a
-        href="#rsvp"
-        class="inline-flex items-center gap-2 rounded-full border border-gold-500 px-6 py-3 text-xs font-semibold tracking-[0.2em] text-gold-300 transition hover:bg-gold-500/10"
-      >
-        <i class="fa-brands fa-whatsapp" aria-hidden="true"></i> WHATSAPP
-      </a>
       <p class="text-[10px] tracking-widest text-crema/50">© 2027 · XV {EVENTO.nombre}</p>
     </div>
   </div>
@@ -92,7 +87,7 @@ const links = [
   });
 
   // Enlace activo por sección
-  const sections = ['inicio', 'cuenta', 'detalles', 'dresscode', 'rsvp']
+  const sections = ['inicio', 'cuenta', 'detalles', 'dresscode', 'regalos', 'rsvp']
     .map((id) => document.getElementById(id))
     .filter((el): el is HTMLElement => !!el);
   const io = new IntersectionObserver(

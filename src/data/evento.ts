@@ -38,24 +38,18 @@ export const EVENTO = {
     propia: 'Las bebidas corren por cuenta de cada invitado.',
     venta: 'En el lugar estará abierta la venta de cervezas.'
   },
-  /** WhatsApp de contacto (placeholder) */
-  whatsapp: '584120000000',
+  /** Regalos: el regalo no es obligatorio; datos para transferencia o pago móvil */
+  regalos: {
+    titulo: 'REGALOS',
+    mensaje: 'Tu presencia es mi mejor regalo, pero si deseas obsequiarme algo, lo recibiré con mucho cariño.',
+    nota: 'El regalo no es obligatorio para asistir.',
+    monetario: 'Si es monetario, en bolívares, puedes hacerlo con estos datos:',
+    banco: 'Banco de Venezuela',
+    cedula: 'V-00.000.000',
+    celular: '0412-000-0000'
+  },
+  /** Teléfono de contacto (placeholder) */
   telefonoVisible: '+58 412-000-00-00',
   familia: 'la familia de Barbara',
-  credito: 'Gocolin',
-  redes: [
-    { nombre: 'Instagram', url: 'https://instagram.com/barbaravalentina.xv', icono: 'fa-brands fa-instagram' },
-    { nombre: 'WhatsApp', url: '#rsvp', icono: 'fa-brands fa-whatsapp' },
-    { nombre: 'Ubicación', url: '#detalles', icono: 'fa-solid fa-location-dot' }
-  ]
+  credito: 'Anthoan Gonzalez'
 } as const;
-
-/** Enlace de WhatsApp con mensaje prellenado */
-export function whatsappUrl(message: string): string {
-  return `https://wa.me/${EVENTO.whatsapp}?text=${encodeURIComponent(message)}`;
-}
-
-/** Mensaje prellenado del RSVP (placeholder) */
-export const RSVP_MSG = `¡Hola! Confirmo mi asistencia a los XV de ${EVENTO.nombre} 🎉
-Mi nombre: ___
-Acompañantes: ___`;
